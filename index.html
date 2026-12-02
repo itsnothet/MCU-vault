@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0f1014">
+<meta name="description" content="Every Marvel movie and series: phases, timeline, posters and full story summaries.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="application-name" content="MCU Vault">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MCU Vault">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>MCU Vault</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: quiet, premium streaming app. Restraint over decoration.
+IDEA: behaves like a real OTT catalogue: spotlight, poster shelves, title page.
+PICTURE: the posters carry all the colour; the interface stays neutral.
+COLOUR and TYPE: graphite #0f1014, white type, one red for the brand mark only; Inter throughout.
+LAYOUT: overlay header, spotlight, shelves, title page with facts table.
+*/
+:root{--bg:#0f1014;--bg2:#16181d;--bg3:#1d2026;--line:rgba(255,255,255,.08);--ink:#f3f4f6;--mut:#a1a5ae;--dim:#6c707a;--red:#e50914;--r:6px;--g:max(4vw,16px)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden;overscroll-behavior:none;background:#0f1014}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+img{display:block}
+:focus{outline:none}:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:4px}
+input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:40;height:64px;padding:0 var(--g);padding-top:env(safe-area-inset-top);box-sizing:content-box;display:flex;align-items:center;gap:16px;background:linear-gradient(rgba(15,16,20,.92),rgba(15,16,20,0));transition:background .25s,box-shadow .25s}
+.top.solid{background:rgba(15,16,20,.97);box-shadow:0 1px 0 var(--line)}
+.logo{display:flex;align-items:baseline;gap:6px;flex:none}
+.logo b{background:var(--red);color:#fff;font-weight:700;font-size:15px;line-height:1;padding:5px 6px 4px;border-radius:3px;letter-spacing:-.01em}
+.logo span{font-weight:500;font-size:16px;color:#d6d8dc}
+.sbox{position:relative;flex:1;max-width:340px;margin-left:auto}
+.sbox input{width:100%;height:38px;border-radius:var(--r);border:1px solid transparent;background:rgba(255,255,255,.08);padding:0 36px 0 38px;font-size:15px;outline:none;transition:background .2s,border-color .2s}
+.sbox input::placeholder{color:#8b8f98}
+.sbox input:focus{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2)}
+.sbox>svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:#8b8f98;pointer-events:none}
+.sbox .x{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:32px;height:32px;display:none;place-items:center;color:var(--mut)}
+.sbox.has .x{display:grid}
+.icon{flex:none;width:38px;height:38px;border-radius:var(--r);display:grid;place-items:center;color:#d6d8dc;transition:background .2s}
+.icon:hover{background:rgba(255,255,255,.08)}
+.icon svg{width:19px;height:19px}
+
+/* spotlight */
+.hero{position:relative;height:clamp(500px,78vh,700px);overflow:hidden;background:var(--bg)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;pointer-events:none}
+.slide.on{opacity:1;pointer-events:auto}
+.bgi{position:absolute;inset:-60px;background:var(--bg2) center 25%/cover;filter:blur(36px) brightness(.42) saturate(1.1);transform:scale(1.1)}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(15,16,20,.85) 38%,rgba(15,16,20,.2) 75%),linear-gradient(0deg,var(--bg) 0%,transparent 45%)}
+.hin{position:relative;z-index:2;height:100%;max-width:1400px;margin:0 auto;padding:96px var(--g) 64px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:48px}
+.eyebrow{font-size:13px;font-weight:600;color:var(--mut);margin-bottom:10px}
+.htxt h1{font-size:clamp(32px,4.2vw,54px);line-height:1.06;font-weight:700;letter-spacing:-.025em;max-width:15ch;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:4px 0;margin:14px 0 14px;color:#c4c7cd;font-size:14px;font-weight:500}
+.meta span+span::before{content:"·";margin:0 8px;color:var(--dim)}
+.hsum{color:#b3b7bf;max-width:54ch;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:24px;font-size:15px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:var(--r);font-weight:600;font-size:15px;white-space:nowrap;transition:background .15s,opacity .15s}
+.btn.p{background:#fff;color:#0f1014}.btn.p:hover{background:#e2e3e6}
+.btn.s{background:rgba(255,255,255,.14);color:#fff}.btn.s:hover{background:rgba(255,255,255,.22)}
+.btn svg{width:17px;height:17px}
+.hpost{width:clamp(200px,19vw,270px);cursor:pointer}
+.hpost .pw{box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.dots{position:absolute;z-index:3;right:var(--g);bottom:28px;display:flex;gap:6px}
+.dots button{width:18px;height:3px;border-radius:2px;background:rgba(255,255,255,.25);transition:background .3s,width .3s}
+.dots button.on{width:28px;background:#fff}
+
+/* browse bar */
+.sub{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px var(--g) 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.views{display:flex;gap:26px}
+.views button{position:relative;padding:14px 0;font-weight:600;font-size:15px;color:var(--dim);transition:color .2s}
+.views button:hover{color:var(--mut)}
+.views button[aria-pressed=true]{color:#fff}
+.views button[aria-pressed=true]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#fff}
+.seg{display:flex;background:rgba(255,255,255,.06);border-radius:var(--r);padding:3px}
+.seg button{padding:6px 12px;border-radius:4px;font-size:13px;font-weight:600;color:var(--mut)}
+.seg button[aria-pressed=true]{background:rgba(255,255,255,.14);color:#fff}
+
+/* shelves */
+main{padding:8px 0 48px}
+.rail{position:relative;padding-top:26px}
+.rhead{display:flex;align-items:baseline;gap:10px;padding:0 var(--g);margin-bottom:12px}
+.rhead h2{font-size:18px;font-weight:600;letter-spacing:-.01em}
+.rhead small{font-size:13px;color:var(--dim)}
+.track{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;padding:2px var(--g) 8px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.nav{position:absolute;top:58px;width:48px;height:calc(var(--cw) * 1.5);z-index:5;display:grid;place-items:center;opacity:0;transition:opacity .2s;color:#fff}
+.rail:hover .nav{opacity:1}
+.nav.l{left:0;background:linear-gradient(90deg,rgba(15,16,20,.95),transparent)}
+.nav.r{right:0;background:linear-gradient(-90deg,rgba(15,16,20,.95),transparent)}
+.nav svg{width:26px;height:26px}
+:root{--cw:clamp(118px,11.6vw,168px)}
+.card{flex:none;display:block;width:var(--cw);text-align:left;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pw{position:relative;aspect-ratio:2/3;border-radius:var(--r);overflow:hidden;background:var(--bg3);transition:transform .25s ease,box-shadow .25s ease}
+.pw img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.pw img.ok{opacity:1}
+.fb{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.12)}
+.fb svg{width:30%;height:auto}
+.ct{margin-top:8px;font-size:13.5px;font-weight:500;line-height:1.3;color:#e4e5e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct .n{color:var(--dim);margin-right:6px;font-variant-numeric:tabular-nums}
+.cy{font-size:12.5px;color:var(--dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cy.soon{color:#d9a441}
+@media (hover:hover) and (pointer:fine){.card:hover .pw{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.18)}.card:hover .ct{color:#fff}}
+.card:active .pw{transform:scale(.97)}
+.empty{padding:80px 20px;text-align:center;color:var(--mut)}
+
+/* overlays */
+.layer{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.layer.open{opacity:1;visibility:visible}
+#detail{z-index:65}
+.close{position:fixed;z-index:70;top:calc(14px + env(safe-area-inset-top));right:var(--g);width:40px;height:40px;border-radius:50%;background:rgba(15,16,20,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;border:1px solid var(--line)}
+.close svg{width:18px;height:18px}
+
+/* title page */
+.dbg{position:absolute;inset:0;background:var(--bg2) center 20%/cover;filter:blur(40px) brightness(.36);transform:scale(1.15);z-index:0;-webkit-mask-image:linear-gradient(#000 20%,transparent 85%);mask-image:linear-gradient(#000 20%,transparent 85%)}
+.dshade{display:none}
+.dwrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:88px var(--g) 56px}
+.dclip{position:absolute;inset:0 0 auto;height:min(80vh,640px);overflow:hidden;z-index:0}
+.dtop{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.dpost .pw{box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.dinfo h1{font-size:clamp(28px,3.6vw,44px);line-height:1.08;font-weight:700;letter-spacing:-.025em;text-wrap:balance}
+.dinfo .meta{margin:12px 0 18px}
+.when{margin:-6px 0 18px;font-size:14px;color:#d9a441;font-weight:500}
+.story{margin-top:30px;max-width:68ch}
+.story h2{font-size:16px;font-weight:600;margin-bottom:8px;display:flex;align-items:baseline;gap:10px}
+.story h2 small{font-size:12.5px;font-weight:500;color:var(--dim)}
+.story p{color:#c3c6cc;font-size:15.5px;line-height:1.75}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;margin:40px 0 0}
+.facts div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:13px 0;border-top:1px solid var(--line)}
+.facts .wide{grid-column:1/-1}
+.facts dt{color:var(--dim);font-size:14px}
+.facts dd{margin:0;font-size:14px;color:#e4e5e8}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}
+.pn button{text-align:left;padding:14px 16px;border-radius:var(--r);background:var(--bg2);transition:background .2s}
+.pn button:hover{background:var(--bg3)}
+.pn button.nx{text-align:right;grid-column:2}
+.pn small{display:block;font-size:12.5px;color:var(--dim);margin-bottom:2px}
+.pn b{font-weight:600;font-size:14.5px}
+.more{margin:16px calc(-1 * var(--g)) 0}
+
+/* search */
+.sw{max-width:1400px;margin:0 auto;padding:0 var(--g) 56px}
+.sbar{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 0 14px;background:var(--bg)}
+.sbar .sbox{max-width:none;margin:0}
+.sbar .sbox input{height:46px;font-size:16px;padding-left:42px}
+.sbar .sbox>svg{left:14px;width:18px;height:18px}
+.sclose{flex:none;height:46px;padding:0 6px;color:var(--mut);font-weight:600}
+.sclose:hover{color:#fff}
+.shint{margin:14px 0 16px;font-size:18px;font-weight:600;letter-spacing:-.01em;color:#fff}
+.shint small{display:block;margin-top:2px;font-size:13.5px;font-weight:400;color:var(--dim);letter-spacing:0}
+.shint button{color:#e4e5e8;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.sugg{display:none}
+.gridc .ct{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.gridc{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:22px 12px;align-items:start}
+.gridc .card{width:auto}
+.rel{grid-column:1/-1;font-size:18px;font-weight:600;letter-spacing:-.01em;margin-top:18px}
+
+/* settings */
+#settings .sw{max-width:560px;padding-top:96px}
+.gt{font-size:24px;font-weight:700;letter-spacing:-.02em;margin-bottom:10px}
+.field{display:grid;gap:10px;margin:22px 0}
+.field label{font-weight:600;font-size:14px}
+.field input{height:44px;border-radius:var(--r);border:1px solid rgba(255,255,255,.14);background:var(--bg2);padding:0 14px;font-size:16px;outline:none}
+.field input:focus{border-color:rgba(255,255,255,.35)}
+.note{color:var(--mut);font-size:14px}
+
+footer{border-top:1px solid var(--line);padding:28px var(--g) calc(28px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;color:var(--dim);font-size:13px}
+footer b{color:#d6d8dc;font-weight:600}
+body{overscroll-behavior:none;touch-action:manipulation}
+.inst{position:fixed;z-index:80;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:460px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:14px;background:rgba(29,32,38,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.inst.on{transform:none}
+.inst img{width:44px;height:44px;border-radius:10px;flex:none}
+.inst div{flex:1;min-width:0}
+.inst b{display:block;font-size:15px;font-weight:600}
+.inst span{display:block;font-size:13px;color:var(--mut);line-height:1.35}
+.inst .btn{height:38px;padding:0 16px;font-size:14px;flex:none}
+.inst .ix{flex:none;width:32px;height:32px;display:grid;place-items:center;color:var(--dim)}
+.inst .ix svg{width:16px;height:16px}
+.fi{color:#d6d8dc;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@media (display-mode:fullscreen),(display-mode:standalone){.fi{display:none}}
+
+@media (max-width:860px){
+ .hin{grid-template-columns:1fr;align-content:end;gap:22px;padding-bottom:56px}
+ .nav{display:none}
+ .hpost{order:-1;width:min(60vw,250px);justify-self:center}
+ .htxt{text-align:center}
+ .htxt h1{margin:0 auto}
+ .meta,.btns{justify-content:center}
+ .dots{left:50%;right:auto;transform:translateX(-50%)}
+ .dots{right:auto;left:50%;transform:translateX(-50%);bottom:24px}
+ .dtop{grid-template-columns:1fr}
+ .dpost{width:min(200px,52vw);margin:0 auto 6px}
+ .facts{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+ .logo span{display:none}
+ .top{gap:10px;height:58px}
+ .sbox{max-width:none}
+ .hero{height:auto;display:grid}
+ .slide{position:relative;grid-area:1/1}
+ .hin{height:auto;padding-top:calc(82px + env(safe-area-inset-top));padding-bottom:60px}
+ .slide::after{background:linear-gradient(0deg,var(--bg) 6%,rgba(15,16,20,.7) 45%,rgba(15,16,20,.35) 100%)}
+ .htxt h1{font-size:32px}
+ .hsum{display:none}
+ .htxt .btns .btn{flex:1;max-width:170px}
+ :root{--cw:clamp(108px,30vw,140px)}
+ .track{gap:10px}
+ .views{gap:20px}
+ .sub{padding-top:2px}
+ .seg button{padding:6px 10px}
+ .gridc{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px}
+ .facts div{grid-template-columns:118px minmax(0,1fr)}
+ .pn{grid-template-columns:1fr}.pn button.nx{grid-column:auto}
+ .dwrap{padding-top:76px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+ <a class="logo" href="#" aria-label="MCU Vault home"><b>MCU</b><span>Vault</span></a>
+ <div class="sbox" id="topsearch">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+  <input id="q1" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+ </div>
+</header>
+
+<section class="hero" id="hero" aria-label="Spotlight"></section>
+
+<div class="sub" id="sub">
+ <div class="views" role="group" aria-label="Browse by"><button data-v="phases">Phases</button><button data-v="timeline">Timeline</button><button data-v="cats">Categories</button></div>
+ <div class="seg" role="group" aria-label="Show"><button data-k="all">All</button><button data-k="F">Movies</button><button data-k="S">Series</button></div>
+</div>
+
+<main id="main"></main>
+
+<footer>
+ <div><b>Developed by Het</b> · Rendering Room</div>
+ <div>Posters via Apple TV, TVmaze and Wikipedia. Personal fan project, not affiliated with Marvel or Disney. <button class="fi" id="fi" hidden>Install app</button></div>
+</footer>
+
+<div class="inst" id="inst" role="dialog" aria-label="Install MCU Vault">
+ <img src="icon-192.png" alt="">
+ <div><b>Install MCU Vault</b><span id="instsub">Full screen, straight from your home screen.</span></div>
+ <button class="btn p" id="instgo">Install</button>
+ <button class="ix" id="instx" aria-label="Not now"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+
+<div class="layer" id="detail" role="dialog" aria-modal="true" aria-label="Title details">
+ <div class="dclip"><div class="dbg" id="dbg"></div></div>
+ <button class="close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+ <div class="dwrap" id="dwrap"></div>
+</div>
+
+<div class="layer" id="search" role="dialog" aria-modal="true" aria-label="Search">
+ <div class="sw">
+  <div class="sbar"><div class="sbox has" id="sbox2">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+   <input id="q2" type="search" enterkeyhint="search" placeholder="Titles, characters, actors, years" autocomplete="off" aria-label="Search titles">
+   <button class="x" id="qx" aria-label="Clear"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div><button class="sclose" data-close>Cancel</button></div>
+  <div class="shint" id="shint"></div>
+  <div class="sugg" id="sugg"></div>
+  <div class="gridc" id="sres"></div>
+ </div>
+</div>
+
+<script>
+// E(title, date, cat, kind, phase, timelineOrder, rating, length, director, cast, wikiTitle, setting, summary, aliases)
+// cat: m=MCU film, s=MCU series/special, n=Netflix/ABC, f=Fox, y=Sony, c=Before MCU ; kind: F film, S series, P special
+const DATA = [];
+function E(t,d,c,k,p,tl,r,len,dir,cast,w,set,s,al){DATA.push({id:DATA.length,t,d,c,k,p,tl,r,len,dir,cast,w,set,s,al:al||''});}
+
+/* ---------- PHASE 1 ---------- */
+E("Iron Man","2008-05-02","m","F",1,4,"PG-13","2h 6m","Jon Favreau","Robert Downey Jr., Gwyneth Paltrow, Jeff Bridges, Terrence Howard","Iron Man (2008 film)","2008 – 2010",
+"Billionaire weapons maker Tony Stark is ambushed in Afghanistan while demoing his newest missile and taken prisoner by the Ten Rings. With shrapnel creeping toward his heart, he and fellow captive Yinsen build an electromagnet and a crude suit of armor to escape. Back home, horrified that his weapons are arming terrorists, Tony shuts down Stark Industries' arms division and secretly perfects a sleek red-and-gold suit. His mentor Obadiah Stane, who orchestrated the ambush, steals the arc reactor design to build the giant Iron Monger. Tony defeats him with Pepper Potts' help, then shocks the world by announcing: 'I am Iron Man.' Nick Fury appears after the credits to talk about the Avengers Initiative.","tony stark ironman");
+E("The Incredible Hulk","2008-06-13","m","F",1,6,"PG-13","1h 52m","Louis Leterrier","Edward Norton, Liv Tyler, Tim Roth, William Hurt","The Incredible Hulk (film)","2010 – 2011",
+"Bruce Banner hides in a Brazilian favela, learning to control his heart rate and searching for a cure to the gamma radiation that turns him into the Hulk. General Thunderbolt Ross tracks him down with a special-forces team led by Emil Blonsky, a soldier hungry for more power. Banner returns to the US, reunites with Betty Ross, and works with the eccentric scientist Samuel Sterns on a possible cure. Blonsky, juiced with super-soldier serum and Banner's blood, mutates into the monstrous Abomination and tears through Harlem. Banner chooses to jump from a helicopter and become the Hulk to stop him, then goes back into hiding. Tony Stark visits General Ross at the end.","hulk bruce banner");
+E("Iron Man 2","2010-05-07","m","F",1,5,"PG-13","2h 4m","Jon Favreau","Robert Downey Jr., Gwyneth Paltrow, Don Cheadle, Scarlett Johansson, Mickey Rourke","Iron Man 2","2011",
+"Six months after revealing his identity, Tony Stark refuses to hand the Iron Man suit to the government, while the palladium in his chest reactor is slowly poisoning him. Ivan Vanko, son of a disgraced Soviet scientist, attacks Tony at the Monaco Grand Prix with electrified whips, then is recruited by rival arms dealer Justin Hammer to build drones. Tony spirals, Rhodey takes a suit and becomes War Machine, and Natasha Romanoff is revealed as a S.H.I.E.L.D. agent. Nick Fury hands Tony his father's old notes, which help him synthesise a new element for his reactor. Tony and Rhodey defeat Vanko's drone army at the Stark Expo, and Coulson is sent to New Mexico, where a hammer has landed.","");
+E("Thor","2011-05-06","m","F",1,7,"PG-13","1h 55m","Kenneth Branagh","Chris Hemsworth, Natalie Portman, Tom Hiddleston, Anthony Hopkins","Thor (film)","2011",
+"On the eve of being crowned king of Asgard, the arrogant Thor reignites a war with the Frost Giants of Jotunheim. Odin strips him of his powers, banishes him to Earth and sends his hammer Mjolnir after him, enchanted so only the worthy can lift it. In New Mexico, Thor meets astrophysicist Jane Foster while S.H.I.E.L.D. seals off the hammer. Back home, Loki learns he is a Frost Giant by birth, seizes the throne while Odin sleeps, and sends the Destroyer to kill his brother. Thor sacrifices himself to protect the townsfolk, proving himself worthy; his powers return and he defeats Loki, destroying the Bifrost bridge, which strands him away from Jane. Loki falls into the void.","");
+E("Captain America: The First Avenger","2011-07-22","m","F",1,1,"PG-13","2h 4m","Joe Johnston","Chris Evans, Hayley Atwell, Sebastian Stan, Hugo Weaving","Captain America: The First Avenger","1942 – 1945",
+"In World War II, frail Brooklyn kid Steve Rogers is rejected by the army again and again until Dr. Abraham Erskine picks him for a super-soldier experiment that turns him into a peak human. After Erskine is assassinated, Steve is used as a costumed propaganda act, until he single-handedly rescues captured soldiers, including best friend Bucky Barnes. As Captain America, he leads the Howling Commandos against HYDRA, the Nazi science division run by the Red Skull, who is using the Tesseract to power advanced weapons. Bucky falls from a train and is presumed dead. Steve crashes the Red Skull's bomber into the Arctic to save New York, and wakes up nearly 70 years later in modern-day Times Square.","cap steve rogers first avenger");
+E("The Avengers","2012-05-04","m","F",1,8,"PG-13","2h 23m","Joss Whedon","Robert Downey Jr., Chris Evans, Mark Ruffalo, Chris Hemsworth, Scarlett Johansson, Jeremy Renner","The Avengers (2012 film)","2012",
+"Loki arrives on Earth through the Tesseract, steals it from S.H.I.E.L.D. and brainwashes Hawkeye and Dr. Selvig, planning to open a portal for the alien Chitauri army lent to him by a mysterious master. Nick Fury assembles Iron Man, Captain America, Thor, Hulk, Black Widow and Hawkeye. The clashing egos fight each other more than Loki at first, until Loki's attack on the Helicarrier and Agent Coulson's death unite them. The portal opens above Manhattan and the team battles the invasion in the Battle of New York. Tony flies a nuke into the portal to destroy the Chitauri mothership and barely makes it back. Loki is taken to Asgard, and the post-credits reveal Thanos.","avengers 1 assemble");
+/* ---------- PHASE 2 ---------- */
+E("Iron Man 3","2013-05-03","m","F",2,9,"PG-13","2h 10m","Shane Black","Robert Downey Jr., Gwyneth Paltrow, Guy Pearce, Ben Kingsley","Iron Man 3","Christmas 2012",
+"Haunted by panic attacks after New York, Tony Stark builds dozens of suits and barely sleeps. A terrorist called the Mandarin claims a string of bombings, and after Tony publicly threatens him, his Malibu mansion is destroyed. Stranded in Tennessee with a damaged suit, Tony discovers the bombings are actually soldiers injected with Extremis, a regenerative virus that makes people explode. The real villain is Aldrich Killian of AIM, who hired actor Trevor Slattery to play the Mandarin. Killian kidnaps Pepper and the President, and Tony summons his whole Iron Legion for the finale. Pepper, dosed with Extremis, kills Killian. Tony has the shrapnel removed from his chest and destroys his suits.","");
+E("Thor: The Dark World","2013-11-08","m","F",2,10,"PG-13","1h 52m","Alan Taylor","Chris Hemsworth, Natalie Portman, Tom Hiddleston, Christopher Eccleston","Thor: The Dark World","2013",
+"Thor has restored peace across the Nine Realms while Loki rots in an Asgardian cell. In London, Jane Foster stumbles into the Aether, an ancient liquid weapon, and it fuses with her body. This awakens Malekith and the Dark Elves, who want the Aether to plunge the universe into darkness during the Convergence, when the realms align. Malekith's attack on Asgard kills Thor's mother Frigga. Thor frees Loki for an uneasy alliance; Loki seemingly dies saving Thor. The battle ends in Greenwich, with Thor and Malekith tumbling between worlds through spatial anomalies. Thor wins, but Loki is secretly alive and disguised as Odin, and the Aether is handed to the Collector as the Reality Stone.","thor 2");
+E("Captain America: The Winter Soldier","2014-04-04","m","F",2,12,"PG-13","2h 16m","Anthony & Joe Russo","Chris Evans, Scarlett Johansson, Sebastian Stan, Anthony Mackie, Robert Redford","Captain America: The Winter Soldier","2014",
+"Steve Rogers works for S.H.I.E.L.D. but grows uneasy about Project Insight, three Helicarriers designed to eliminate threats before they happen. After Nick Fury is gunned down by a masked assassin called the Winter Soldier, Steve is branded a fugitive. With Black Widow and new ally Sam Wilson, the Falcon, he discovers that HYDRA has secretly grown inside S.H.I.E.L.D. since the war, led by senior official Alexander Pierce. The Winter Soldier turns out to be Bucky Barnes, brainwashed and kept alive by HYDRA. Steve's team stops the Helicarriers from killing millions, S.H.I.E.L.D. collapses, and Steve refuses to fight Bucky, who pulls him from the river and disappears.","cap 2 winter soldier");
+E("Guardians of the Galaxy","2014-08-01","m","F",2,13,"PG-13","2h 1m","James Gunn","Chris Pratt, Zoe Saldaña, Dave Bautista, Bradley Cooper, Vin Diesel","Guardians of the Galaxy (film)","2014",
+"Peter Quill, abducted from Earth as a boy in 1988 and raised by space pirates, steals a mysterious orb on the planet Morag. That puts him in the sights of the Kree zealot Ronan the Accuser, who is working for Thanos. Quill lands in prison with Gamora, Thanos' adopted daughter; Rocket, a raccoon bounty hunter; Groot, a tree creature; and Drax, who wants revenge on Ronan. They escape together and learn that the orb holds the Power Stone. Ronan takes the stone for himself and attacks the planet Xandar. Groot sacrifices himself to shield his friends, and the five hold the stone together to destroy Ronan. Baby Groot sprouts from a cutting as the newly named Guardians fly off.","gotg guardians 1");
+E("Avengers: Age of Ultron","2015-05-01","m","F",2,17,"PG-13","2h 21m","Joss Whedon","Robert Downey Jr., Chris Evans, Chris Hemsworth, Elizabeth Olsen, James Spader","Avengers: Age of Ultron","2015",
+"After retrieving Loki's scepter from HYDRA, Tony Stark and Bruce Banner use the Mind Stone inside it to finish Ultron, a global peacekeeping AI. Ultron instantly decides humanity is the threat, builds himself a body and recruits the Maximoff twins: Pietro, who has superspeed, and Wanda, who has mind magic. Wanda's visions shake the team, and a mind-controlled Hulk wrecks Johannesburg. Ultron tries to upload himself into a synthetic body, but the Avengers steal it, and Thor's lightning brings to life the Vision, who can lift Mjolnir. In Sokovia, Ultron lifts an entire city into the sky to create an extinction event. The heroes evacuate it, Pietro dies saving Clint, and Cap and Natasha train a new team.","avengers 2 ultron");
+E("Ant-Man","2015-07-17","m","F",2,19,"PG-13","1h 57m","Peyton Reed","Paul Rudd, Evangeline Lilly, Michael Douglas, Corey Stoll","Ant-Man (film)","2015",
+"Fresh out of prison and desperate to see his daughter Cassie, ex-burglar Scott Lang breaks into a house and steals what looks like a motorcycle suit. It belongs to Hank Pym, the original Ant-Man, who set up the break-in to recruit him. Pym's former protégé Darren Cross is close to cracking the shrinking technology and plans to sell his Yellowjacket suit to HYDRA. Trained by Pym and his daughter Hope van Dyne, Scott learns to shrink, command ants and fight at tiny scale. He even fights the Falcon at the new Avengers facility. The heist leads to a battle on a toy train set in Cassie's bedroom, and Scott goes subatomic into the Quantum Realm to stop Cross, escaping back out.","");
+/* ---------- PHASE 3 ---------- */
+E("Captain America: Civil War","2016-05-06","m","F",3,23,"PG-13","2h 27m","Anthony & Joe Russo","Chris Evans, Robert Downey Jr., Sebastian Stan, Chadwick Boseman, Tom Holland","Captain America: Civil War","2016",
+"After a mission in Lagos goes wrong, the world's governments demand the Avengers sign the Sokovia Accords and work under UN oversight. Tony Stark, guilt-ridden over Sokovia, supports the deal; Steve Rogers refuses. When a bombing at the UN in Vienna kills King T'Chaka and is blamed on Bucky, Steve protects his friend, splitting the team in two. The two sides clash at Leipzig airport, with new recruits Spider-Man and Black Panther on Tony's side and Ant-Man on Steve's. Baron Zemo is revealed as the real mastermind and plays a video showing that a brainwashed Bucky killed Tony's parents. Tony and Steve fight brutally. Steve leaves his shield behind, and the Avengers are broken.","cap 3 civil war");
+E("Doctor Strange","2016-11-04","m","F",3,27,"PG-13","1h 55m","Scott Derrickson","Benedict Cumberbatch, Chiwetel Ejiofor, Rachel McAdams, Tilda Swinton, Mads Mikkelsen","Doctor Strange (2016 film)","2016 – 2017",
+"Brilliant, arrogant neurosurgeon Stephen Strange wrecks his hands in a car crash and spends his fortune on failed treatments. In Kathmandu he finds Kamar-Taj and the Ancient One, who opens his mind to the multiverse and the mystic arts. Strange learns spells, borrows the Eye of Agamotto (the Time Stone) and earns the Cloak of Levitation. The rogue sorcerer Kaecilius wants to bring the Dark Dimension's ruler Dormammu to Earth by destroying the three Sanctums that protect it. After the Ancient One dies, Strange uses time to trap himself and Dormammu in an endless loop, dying again and again until Dormammu agrees to leave. Mordo walks away disillusioned, and Strange becomes guardian of the New York Sanctum.","");
+E("Guardians of the Galaxy Vol. 2","2017-05-05","m","F",3,14,"PG-13","2h 16m","James Gunn","Chris Pratt, Zoe Saldaña, Dave Bautista, Kurt Russell, Michael Rooker","Guardians of the Galaxy Vol. 2","2014",
+"After Rocket steals valuable batteries from the golden Sovereign race, the Guardians are rescued from their fleet by Ego, a godlike Celestial who claims to be Peter Quill's father. On Ego's paradise planet, Peter learns to wield his heritage, while Gamora reconnects with her angry sister Nebula. Ego reveals his true plan: plant seedlings across the universe and consume every world, and he admits he caused Peter's mother's brain tumor. Yondu, who abducted Peter as a child, joins the fight. The team destroys Ego's core, and Yondu sacrifices himself to save Peter, who realises Yondu was the real father figure. Ravagers from across the galaxy give Yondu a fireworks funeral.","gotg 2");
+E("Spider-Man: Homecoming","2017-07-07","m","F",3,26,"PG-13","2h 13m","Jon Watts","Tom Holland, Michael Keaton, Robert Downey Jr., Zendaya, Marisa Tomei","Spider-Man: Homecoming","2016",
+"After the Berlin airport fight, 15-year-old Peter Parker is back in Queens, desperate for Tony Stark to call him up as a full Avenger. Instead, he takes on salvage worker Adrian Toomes, who has spent eight years building weapons from Chitauri tech and now flies as the Vulture. Peter's reckless heroics nearly sink a ferry, and Tony takes back the high-tech suit. Peter learns that his homecoming date Liz is Toomes' daughter, and the villain works out who he is. Peter is buried under rubble, lifts himself free, and stops the theft of a Stark plane in his homemade suit. He turns down Tony's offer to join the Avengers. Aunt May then walks in as he puts on his suit.","spidey spiderman 1 homecoming");
+E("Thor: Ragnarok","2017-11-03","m","F",3,28,"PG-13","2h 10m","Taika Waititi","Chris Hemsworth, Tom Hiddleston, Cate Blanchett, Tessa Thompson, Mark Ruffalo","Thor: Ragnarok","2017",
+"Thor exposes Loki's imitation of Odin, and the brothers find their father in Norway just before he dies. That frees their older sister Hela, the Goddess of Death, who crushes Mjolnir and takes over Asgard. Thor is hurled to the junk planet Sakaar, where the Grandmaster forces him to fight in gladiator games, and his opponent turns out to be the Hulk. He teams up with Hulk, Loki and the former Asgardian warrior Valkyrie to escape through a wormhole. To stop Hela, Thor triggers Ragnarok itself, letting the fire demon Surtur destroy Asgard. He discovers his power never came from the hammer, loses an eye, and becomes king of a people without a homeland. A huge ship appears behind them.","thor 3");
+E("Black Panther","2018-02-16","m","F",3,25,"PG-13","2h 14m","Ryan Coogler","Chadwick Boseman, Michael B. Jordan, Lupita Nyong'o, Danai Gurira, Letitia Wright","Black Panther (film)","2016",
+"After his father's death, T'Challa returns to Wakanda, a hidden African nation secretly powered by vibranium, to be crowned king. He hunts the arms dealer Ulysses Klaue with spy Nakia and general Okoye, and meets Erik Killmonger, an American ex-soldier who is actually his cousin. Killmonger's father was killed by T'Chaka. He challenges T'Challa in ritual combat, appears to kill him, and takes the throne, planning to arm oppressed people worldwide. The Jabari tribe rescues a near-death T'Challa, who returns with Shuri's tech for a battle on the plains. Killmonger chooses death over imprisonment. T'Challa opens Wakanda to the world with outreach centres and tells the UN.","t'challa wakanda");
+E("Avengers: Infinity War","2018-04-27","m","F",3,30,"PG-13","2h 29m","Anthony & Joe Russo","Robert Downey Jr., Chris Hemsworth, Josh Brolin, Chris Evans, Tom Holland, Zoe Saldaña","Avengers: Infinity War","2018",
+"The Mad Titan Thanos finally hunts the six Infinity Stones himself, planning to wipe out half of all life in the universe. He takes the Power Stone from Xandar, slaughters Asgardian survivors, kills Loki, and sends the Hulk back to Earth. Iron Man, Spider-Man and Doctor Strange are pulled to Titan with the Guardians; Thor builds the axe Stormbreaker; and Cap's team defends Vision in Wakanda. Thanos sacrifices Gamora for the Soul Stone, and Strange hands over the Time Stone after seeing one winning future out of 14 million. Wanda destroys the Mind Stone, but Thanos reverses time and rips it from Vision. Thor's axe strikes too low. Thanos snaps, and half of all life turns to dust.","avengers 3 thanos snap");
+E("Ant-Man and the Wasp","2018-07-06","m","F",3,29,"PG-13","1h 58m","Peyton Reed","Paul Rudd, Evangeline Lilly, Michael Douglas, Michelle Pfeiffer, Hannah John-Kamen","Ant-Man and the Wasp","2018",
+"Under house arrest after siding with Cap, Scott Lang is days from freedom when he gets a vision from Janet van Dyne, trapped in the Quantum Realm for 30 years. Hank and Hope, on the run themselves, need Scott to help build a tunnel to reach her. Their shrinking lab is stolen by Ghost, a woman who phases through solid objects and is slowly dying, and black-market dealer Sonny Burch wants their tech too. Scott suits up while dodging his FBI ankle monitor, and Hope fights as the Wasp. Hank brings Janet home, and she eases Ghost's pain. In the mid-credits scene, Scott is in the Quantum Realm collecting particles when Thanos' snap wipes out Hank, Janet and Hope, stranding him.","");
+E("Captain Marvel","2019-03-08","m","F",3,3,"PG-13","2h 3m","Anna Boden & Ryan Fleck","Brie Larson, Samuel L. Jackson, Ben Mendelsohn, Jude Law, Annette Bening","Captain Marvel (film)","1995",
+"Vers is an elite Kree soldier with photon blasts and memory gaps, trained to control her emotions by her commander Yon-Rogg. Captured by the shapeshifting Skrulls, she crash-lands in 1995 Los Angeles and teams up with a young S.H.I.E.L.D. agent, Nick Fury. Fragments of her past reveal she is Carol Danvers, a US Air Force pilot who absorbed the energy of a lightspeed engine built with the Tesseract. The Skrull leader Talos turns out to be a refugee fleeing Kree genocide, and the Kree are the real aggressors. Carol breaks the inhibitor, unlocks her full cosmic power, and drives off a Kree fleet. Fury, now missing an eye thanks to a cat named Goose, drafts the Avengers Initiative.","carol danvers");
+E("Avengers: Endgame","2019-04-26","m","F",3,31,"PG-13","3h 1m","Anthony & Joe Russo","Robert Downey Jr., Chris Evans, Mark Ruffalo, Chris Hemsworth, Scarlett Johansson, Jeremy Renner","Avengers: Endgame","2018 – 2023",
+"Three weeks after the Snap, the Avengers find Thanos but learn he has destroyed the Stones; Thor beheads him. Five years later, Scott Lang escapes the Quantum Realm with the idea of time travel. The team stages a 'time heist' into 2012 New York, 2013 Asgard, 2014 Morag and Vormir, and 1970 New Jersey to collect the Stones. Natasha sacrifices herself for the Soul Stone. Hulk snaps everyone back, but a 2014 Thanos follows them and attacks the compound. Every returned hero arrives through Strange's portals for a final battle. Tony Stark takes the Stones and snaps Thanos' army away, dying in the process. Steve returns the Stones, then stays in the past with Peggy and passes his shield to Sam.","avengers 4 endgame");
+E("Spider-Man: Far From Home","2019-07-02","m","F",3,37,"PG-13","2h 9m","Jon Watts","Tom Holland, Jake Gyllenhaal, Zendaya, Samuel L. Jackson","Spider-Man: Far From Home","2024",
+"Still grieving Tony, Peter Parker just wants a school trip to Europe and a chance to tell MJ how he feels. Nick Fury hijacks the vacation to have him fight 'Elementals' with Quentin Beck, who claims to be a hero from another Earth. Peter hands Beck EDITH, Tony's AI glasses that control drone satellites. Beck turns out to be Mysterio, a disgruntled former Stark employee faking the monsters with illusion drones. Peter breaks through the illusions and defeats him in London, and he and MJ get together. Then a doctored video from Beck airs on the Daily Bugle, framing Spider-Man for murder and revealing his identity. The final credits reveal 'Fury' was the Skrull Talos all along.","spidey 2 ffh");
+/* ---------- PHASE 4 ---------- */
+E("WandaVision","2021-01-15","s","S",4,34,"TV-PG","9 episodes","Matt Shakman","Elizabeth Olsen, Paul Bettany, Kathryn Hahn, Teyonah Parris","WandaVision","2023",
+"Wanda Maximoff and Vision live a perfect sitcom life in the town of Westview, with each episode moving through a TV decade from the 1950s onward. Odd glitches, a voice on the radio and a beekeeper in a manhole suggest something is wrong. Outside, S.W.O.R.D. agent Monica Rambeau discovers Wanda has trapped the whole town inside a hex, rewriting real residents into a fantasy where Vision is alive and they have twin sons, Billy and Tommy. Their nosy neighbour Agnes is really the witch Agatha Harkness, who wants Wanda's power and names her the Scarlet Witch. S.W.O.R.D. rebuilds Vision's corpse as the White Vision. Wanda defeats Agatha, says goodbye to her family and dissolves the hex, then begins studying the Darkhold.","wanda vision");
+E("The Falcon and the Winter Soldier","2021-03-19","s","S",4,36,"TV-14","6 episodes","Kari Skogland","Anthony Mackie, Sebastian Stan, Wyatt Russell, Erin Kellyman, Daniel Brühl","The Falcon and the Winter Soldier","2024",
+"Sam Wilson gives Captain America's shield to the government, which hands it to soldier John Walker as a new Cap. Meanwhile the Flag Smashers, led by Karli Morgenthau and boosted by a new super-soldier serum, fight the borders and governments that came back after the Blip. Sam teams up with Bucky Barnes, who is in therapy and trying to make amends. They even break Baron Zemo out of prison for leads. Sam meets Isaiah Bradley, a Black super-soldier whom America jailed and erased. Walker kills a man in public with the shield and is stripped of the title. Sam accepts his legacy, debuts a new suit as Captain America, and stops the Flag Smashers' hostage attack.","fwss falcon winter soldier");
+E("Loki — Season 1","2021-06-09","s","S",4,32,"TV-14","6 episodes","Kate Herron","Tom Hiddleston, Owen Wilson, Sophia Di Martino, Gugu Mbatha-Raw","Loki season 1","Outside time",
+"The 2012 Loki who escaped with the Tesseract in Endgame is arrested by the Time Variance Authority for straying from the Sacred Timeline. Agent Mobius recruits him to hunt a dangerous Loki variant, who turns out to be Sylvie, a female Loki attacking the TVA. Loki learns that the TVA's agents are kidnapped variants with wiped memories, and that the Time-Keepers are only robots. He and Sylvie are banished to the Void at the end of time, where they meet other Lokis and escape a cloud-monster called Alioth. At a citadel beyond the Void they meet He Who Remains, who has kept the multiverse in check. Sylvie kills him, and the timeline branches out of control.","");
+E("Black Widow","2021-07-09","m","F",4,24,"PG-13","2h 14m","Cate Shortland","Scarlett Johansson, Florence Pugh, David Harbour, Rachel Weisz","Black Widow (2021 film)","2016",
+"On the run after Civil War, Natasha Romanoff receives a package of red gas that frees people from mind control, sent by Yelena Belova. Yelena is the 'sister' Natasha grew up with as a fake family of Russian spies in 1990s Ohio. Together they learn the Red Room is still operating under General Dreykov, who controls an army of chemically brainwashed Widows around the world. They break their 'father' Alexei, the Red Guardian, out of a Siberian prison and reunite with their 'mother' Melina. They face the masked fighter Taskmaster, who is Dreykov's daughter Antonia. The family destroys the floating Red Room, frees the Widows and Antonia, and Natasha goes to rescue her captured Avengers. A post-credits scene sends Yelena after Clint Barton.","natasha romanoff");
+E("What If...? — Season 1","2021-08-11","s","S",4,null,"TV-14","9 episodes","Bryan Andrews","Jeffrey Wright, Hayley Atwell, Chadwick Boseman, Josh Brolin","What If...? season 1","Multiverse",
+"The Watcher, a cosmic observer, narrates animated stories about how moments in MCU history could have gone differently. Peggy Carter takes the serum and becomes Captain Carter. T'Challa becomes Star-Lord and reforms Thanos. A grieving Doctor Strange destroys his universe trying to save Christine. Zombies overrun Earth, Killmonger saves Tony Stark in Afghanistan, Thor parties on Earth as an only child, and an Ultron that wins absorbs all six Stones and threatens the whole multiverse. In the finale, the Watcher breaks his oath not to interfere and assembles the Guardians of the Multiverse. Captain Carter, Star-Lord T'Challa, Strange Supreme and others team up to trap Ultron and Killmonger in a pocket dimension.","");
+E("Shang-Chi and the Legend of the Ten Rings","2021-09-03","m","F",4,35,"PG-13","2h 12m","Destin Daniel Cretton","Simu Liu, Awkwafina, Tony Leung, Meng'er Zhang, Michelle Yeoh","Shang-Chi and the Legend of the Ten Rings","2024",
+"Shaun is a San Francisco valet until assassins attack him on a bus. He is really Shang-Chi, raised as a killer by his father Wenwu, the millennia-old warlord whose ten mystical rings built the real Ten Rings organisation. He and best friend Katy find his estranged sister Xialing in Macau, running her own fight club, and the three are captured by Wenwu. Their father hears the voice of his late wife and believes she is imprisoned in Ta Lo, a hidden village. He plans to tear open its sealed gate, which actually holds the soul-eating Dweller-in-Darkness. In Ta Lo, Shang-Chi trains with his aunt, fights his father and wins the rings. Wenwu dies saving his son, and the Dweller is destroyed.","shangchi ten rings");
+E("Eternals","2021-11-05","m","F",4,38,"PG-13","2h 36m","Chloé Zhao","Gemma Chan, Richard Madden, Angelina Jolie, Salma Hayek, Kumail Nanjiani","Eternals (film)","2024",
+"For 7,000 years, ten immortal Eternals have quietly protected humanity from monstrous Deviants. Their Celestial creator Arishem forbids them from interfering in human conflicts. When Deviants reappear in London, Sersi reunites the scattered team and discovers their true purpose: Earth is an egg for a new Celestial, Tiamut. Its birth, fuelled by the population boost after the Blip, will destroy the planet. Their leader Ikaris has always known and kills their former leader Ajak to stop them, splitting the Eternals. They join minds through Sersi, who turns Tiamut to marble just before it hatches. Ikaris flies into the sun. Arishem takes Sersi, Kingo and Phastos away for judgement, and Eros arrives.","");
+E("Hawkeye","2021-11-24","s","S",4,41,"TV-14","6 episodes","Rhys Thomas, Bert & Bertie","Jeremy Renner, Hailee Steinfeld, Florence Pugh, Vera Farmiga, Alaqua Cox","Hawkeye (2021 TV series)","Christmas 2024",
+"Clint Barton just wants to get home to his family for Christmas, until Kate Bishop, a 22-year-old archer who idolises him, puts on his old Ronin suit at a black-market auction. The Tracksuit Mafia start hunting them both, led by deaf fighter Maya Lopez, whose father Ronin killed. Kate suspects her mother's fiancé Jack of murder. Yelena Belova arrives with orders to kill Clint, whom she blames for her sister's death. On Christmas Eve at Rockefeller Center, the plot leads back to Kingpin Wilson Fisk, who is secretly working with Kate's mother. Kate beats Fisk; Clint tells Yelena the truth about Natasha, then gets home in time for Christmas morning with his new partner.","clint barton kate bishop");
+E("Spider-Man: No Way Home","2021-12-17","m","F",4,39,"PG-13","2h 28m","Jon Watts","Tom Holland, Zendaya, Benedict Cumberbatch, Jacob Batalon, Willem Dafoe","Spider-Man: No Way Home","2024",
+"With his identity exposed and his friends' college applications rejected because of it, Peter Parker asks Doctor Strange for a spell to make the world forget him. Peter keeps changing the terms mid-spell and breaks it, pulling villains from other universes who know Spider-Man is Peter: Doc Ock, Green Goblin, Electro, Sandman and the Lizard. Peter tries to cure them instead of sending them home to die. The Green Goblin kills Aunt May, who reminds him that great power comes with great responsibility. Two other Spider-Men, Tobey Maguire's and Andrew Garfield's Peters, arrive to help. To save the multiverse, Peter has Strange make everyone forget Peter Parker entirely, leaving him alone in a new apartment.","spidey 3 nwh");
+E("Moon Knight","2022-03-30","s","S",4,42,"TV-14","6 episodes","Mohamed Diab, Benson & Moorhead","Oscar Isaac, Ethan Hawke, May Calamawy, F. Murray Abraham","Moon Knight (TV series)","2025",
+"Steven Grant, a mild museum gift-shop worker in London, keeps waking up in strange places with blood on his hands. He discovers he shares a body with Marc Spector, an American mercenary and the avatar of Khonshu, the Egyptian moon god. Cult leader Arthur Harrow wants to free the goddess Ammit, who would judge and kill people for crimes they haven't committed yet. Marc's estranged wife Layla joins the hunt for Ammit's tomb across Egypt. After Marc is shot, Steven and Marc find themselves in a psychiatric hospital and an Egyptian afterlife, and confront the childhood trauma that split them. They return to stop Ammit, and the final scene reveals a third personality, the brutal Jake Lockley.","marc spector");
+E("Doctor Strange in the Multiverse of Madness","2022-05-06","m","F",4,40,"PG-13","2h 6m","Sam Raimi","Benedict Cumberbatch, Elizabeth Olsen, Xochitl Gomez, Benedict Wong","Doctor Strange in the Multiverse of Madness","2024",
+"Doctor Strange saves America Chavez, a teenager who can punch holes between universes, from a giant octopus monster. He asks Wanda Maximoff for help, only to learn she has become the Scarlet Witch, corrupted by the Darkhold. She wants America's power to reach a universe where her sons are real. Strange and America escape to Earth-838, where the Illuminati, made up of Captain Carter, Black Bolt, Captain Marvel, Reed Richards and Professor X, are brutally killed by Wanda. Strange faces his own corrupt variant and dreamwalks into a dead version of himself. America learns to control her power and shows Wanda what she has become. Wanda destroys the Darkhold and herself, and Strange grows a third eye.","doctor strange 2 mom");
+E("Ms. Marvel","2022-06-08","s","S",4,46,"TV-PG","6 episodes","Adil & Bilall, Meera Menon, Sharmeen Obaid-Chinoy","Iman Vellani, Matt Lintz, Yasmeen Fletcher, Zenobia Shroff","Ms. Marvel (TV series)","2025",
+"Kamala Khan, a Pakistani-American teen in Jersey City who writes Captain Marvel fan fiction, puts on an old bangle from her grandmother and starts creating glowing hard-light constructs. The bangle draws the Clandestines, beings from another dimension led by Najma, who claim to be related to Kamala and want to use it to go home. The trail leads to Karachi and the 1947 Partition of India, where Kamala learns her great-grandmother Aisha's story and her own place in the family history. Back home, she protects the Clandestine teen Kamran from the federal Department of Damage Control. Her family learns her secret and makes her a costume. In the finale, a bangle swap pulls Carol Danvers into her bedroom.","kamala khan");
+E("Thor: Love and Thunder","2022-07-08","m","F",4,47,"PG-13","1h 59m","Taika Waititi","Chris Hemsworth, Christian Bale, Tessa Thompson, Natalie Portman","Thor: Love and Thunder","2025",
+"Thor is travelling with the Guardians and searching for inner peace when he learns that Gorr, a man betrayed by his god, is using the Necrosword to murder gods across the universe. Gorr attacks New Asgard and kidnaps its children. Thor discovers that Jane Foster, who has stage-four cancer, is now wielding the rebuilt Mjolnir as the Mighty Thor, though every transformation weakens her body. With Valkyrie and Korg, they visit Omnipotence City to ask Zeus for help, which fails. Gorr's goal is Eternity, a being who grants a single wish. Jane uses her last strength in the final fight and dies. Gorr wishes his daughter back to life instead of revenge, and Thor adopts her.","thor 4");
+E("I Am Groot","2022-08-10","s","S",4,15,"TV-PG","5 shorts","Kirsten Lepore","Vin Diesel, Bradley Cooper","I Am Groot","2014",
+"A collection of animated shorts following Baby Groot's mischief after the first Guardians film. Groot tries to steal a mysterious seedling, ruins Rocket's bath, gets stuck in a tiny alien civilisation who treat him as a god, has a dance-off with an exercise-instructor creature, and gets into a messy fight with a collection of space bugs. Each short is small, wordless apart from 'I am Groot', and focuses on visual comedy. A second season in 2023 continued with more shorts.","baby groot");
+E("She-Hulk: Attorney at Law","2022-08-18","s","S",4,45,"TV-14","9 episodes","Kat Coiro, Anu Valia","Tatiana Maslany, Mark Ruffalo, Ginger Gonzaga, Tim Roth, Charlie Cox","She-Hulk: Attorney at Law","2024",
+"Lawyer Jennifer Walters is in a car crash with her cousin Bruce Banner, and his blood gives her the ability to turn into the 6-foot-7 She-Hulk, with full control and her mind intact. She joins a law firm's new superhuman division, defending clients like Emil Blonsky, the Abomination, and handling cases involving Wong and a returning Daredevil. A group of online trolls called Intelligencia, led by Todd, tries to humiliate her and steal her blood. In a fourth-wall-breaking finale, Jen leaves her own show to argue with the Marvel Studios writers' room and an AI called K.E.V.I.N. She rewrites the ending into a happier one, and Bruce comes home with a son named Skaar.","jen walters shehulk");
+E("Werewolf by Night","2022-10-07","s","P",4,48,"TV-14","53 min","Michael Giacchino","Gael García Bernal, Laura Donnelly, Harriet Sansom Harris","Werewolf by Night (TV special)","2025",
+"Shot in black and white like a classic monster film, the special follows a group of monster hunters gathered at Bloodstone Manor after the death of their leader Ulysses. His widow Verussa holds a hunt for the powerful Bloodstone relic, with a captured monster loose in the hedge maze. Hunter Jack Russell is secretly a werewolf, there to rescue his friend Ted, the creature known as Man-Thing. Ulysses' estranged daughter Elsa teams up with Jack. When Verussa uses the Bloodstone to force Jack to transform, he tears through the hunters but spares Elsa. Man-Thing burns Verussa, and Elsa claims the Bloodstone and the family legacy.","");
+E("Black Panther: Wakanda Forever","2022-11-11","m","F",4,43,"PG-13","2h 41m","Ryan Coogler","Letitia Wright, Angela Bassett, Tenoch Huerta, Lupita Nyong'o, Danai Gurira","Black Panther: Wakanda Forever","2025",
+"King T'Challa dies of an illness Shuri could not cure, and Queen Ramonda leads a grieving Wakanda while the world's powers try to steal its vibranium. When a vibranium detector is found under the ocean, Namor, the godlike king of the hidden underwater nation Talokan, demands Wakanda hand over the American student who built it, Riri Williams, or face war. Shuri and Okoye find Riri, but Talokan attacks Wakanda and Ramonda dies. Shuri synthesises the heart-shaped herb, becomes the new Black Panther and fights Namor at sea. She spares him, and the two nations become allies. In Haiti, Nakia reveals T'Challa had a son.","shuri black panther 2");
+E("The Guardians of the Galaxy Holiday Special","2022-11-25","s","P",4,49,"TV-PG","44 min","James Gunn","Chris Pratt, Dave Bautista, Pom Klementieff, Kevin Bacon","The Guardians of the Galaxy Holiday Special","Christmas 2025",
+"Living at their new headquarters on Knowhere, the Guardians notice Peter Quill is down after losing Gamora. Mantis and Drax fly to Earth to give him the best Christmas present: Kevin Bacon, his childhood hero. They get mixed up with Hollywood, the police and a confused Bacon, before bringing him back where he eventually joins in. The holiday party reveals that Mantis is Peter's half-sister through their father Ego, which becomes her real present to him.","");
+/* ---------- PHASE 5 ---------- */
+E("Ant-Man and the Wasp: Quantumania","2023-02-17","m","F",5,50,"PG-13","2h 5m","Peyton Reed","Paul Rudd, Evangeline Lilly, Jonathan Majors, Kathryn Newton, Michelle Pfeiffer","Ant-Man and the Wasp: Quantumania","2025",
+"Scott Lang is now a famous Avenger with a memoir, while his teenage daughter Cassie builds a device that signals the Quantum Realm. It pulls Scott, Cassie, Hope, Hank and Janet into a hidden subatomic world full of strange creatures. Janet finally reveals her secret: she stranded Kang the Conqueror there, a time-travelling variant of He Who Remains, exiled by his own counterparts. Kang forces Scott to steal back the power core for his multiversal ship and brings in a deformed Darren Cross, now called MODOK. Cassie rallies the realm's freedom fighters, and Hope and Scott battle Kang in a storm of probability. Kang appears to be killed. The post-credits reveal a council of thousands of Kangs.","ant-man 3");
+E("Guardians of the Galaxy Vol. 3","2023-05-05","m","F",5,51,"PG-13","2h 30m","James Gunn","Chris Pratt, Bradley Cooper, Zoe Saldaña, Dave Bautista, Chukwudi Iwuji, Will Poulter","Guardians of the Galaxy Vol. 3","2026",
+"Adam Warlock attacks Knowhere and Rocket is gravely wounded; the kill switch in his body keeps the Guardians from saving him. To find a code to override it, they break into Orgocorp. Flashbacks reveal Rocket's past as a lab experiment of the High Evolutionary, who is trying to engineer a perfect society, and the friends he lost there. The team, joined by a Ravager version of Gamora with no memory of Peter, raids the High Evolutionary's living ship and rescues thousands of children and animals. Rocket nearly dies, has a vision of his friend Lylla, and survives. The team splits up: Quill goes home to his grandfather, and Rocket leads a new line-up of Guardians.","gotg 3");
+E("Secret Invasion","2023-06-21","s","S",5,52,"TV-14","6 episodes","Ali Selim","Samuel L. Jackson, Ben Mendelsohn, Kingsley Ben-Adir, Emilia Clarke, Olivia Colman","Secret Invasion (miniseries)","2026",
+"Nick Fury returns to Earth after years away to find that Gravik, a radical Skrull, has been planting shapeshifting refugees inside governments around the world to provoke a world war, while Fury's broken promise to find the Skrulls a home hangs over everything. Fury's ally Talos is killed, and Maria Hill also dies. Rhodey is revealed as a Skrull who replaced him years earlier. Gravik builds a 'Super Skrull' using harvested DNA from Avengers and villains, and Talos' daughter G'iah takes the same power. In the end, G'iah defeats Gravik, the President declares war on all aliens, and Fury leaves for space with his wife Varra.","");
+E("Loki — Season 2","2023-10-05","s","S",5,54,"TV-14","6 episodes","Benson & Moorhead, Dan DeLuca, Kasra Farahani","Tom Hiddleston, Owen Wilson, Ke Huy Quan, Sophia Di Martino","Loki season 2","Outside time",
+"After He Who Remains' death, Loki begins 'time-slipping' between the past and present. The TVA's Temporal Loom, which processes all branching timelines, is about to melt down. With Mobius, Sylvie and engineer Ouroboros, Loki tries to fix the loom, while TVA judge Renslayer hunts for Kang's variants and hides the variant Victor Timely. Loki learns to control his time-slipping and relives the same disaster over and over for centuries, trying every solution. He realises the loom can never hold infinite branches. In the end, he destroys the loom and becomes the God of Stories, holding the threads of the multiverse together like a living tree.","");
+E("The Marvels","2023-11-10","m","F",5,53,"PG-13","1h 45m","Nia DaCosta","Brie Larson, Teyonah Parris, Iman Vellani, Zawe Ashton","The Marvels","2026",
+"Kree leader Dar-Benn uses a powerful bangle to tear holes in space and steal resources for her dying world, Hala. Her attacks entangle the light-based powers of Carol Danvers, Monica Rambeau and Kamala Khan, so they swap places whenever they use their abilities. The three learn to fight together and save the people of a singing planet. Carol faces the legacy of her destruction of the Supreme Intelligence, which caused Hala's civil war. Dar-Benn uses both bangles and opens a dangerous rift between universes. Monica is stranded in an alternate universe where her mother is the X-Man Binary and the Beast is there. Kamala starts recruiting young heroes.","captain marvel 2");
+E("What If...? — Season 2","2023-12-22","s","S",5,null,"TV-14","9 episodes","Bryan Andrews","Jeffrey Wright, Hayley Atwell, Devery Jacobs","What If...? season 2","Multiverse",
+"The Watcher returns with new 'what if' tales: Nebula as a noir detective on Xandar, the Avengers of 1602, Happy Hogan stopping a Christmas heist, Peter Quill as Earth's favourite Hollywood action hero, the Ego family, and a Mohawk woman named Kahhori who takes the Tesseract's power and becomes a hero in pre-colonial America. In the finale, Captain Carter faces Strange Supreme, who has trapped countless people in his collection, and Kahhori helps her stop him.","");
+E("Echo","2024-01-09","s","S",5,44,"TV-MA","5 episodes","Sydney Freeland, Catriona McKenzie","Alaqua Cox, Vincent D'Onofrio, Chaske Spencer, Graham Greene","Echo (miniseries)","2025",
+"After shooting Kingpin at the end of Hawkeye, Maya Lopez returns to her hometown in Oklahoma and her Choctaw family. Wilson Fisk survived and wants her back as his heir. Flashbacks show the women of her ancestry, each linked to a mysterious power that is passed down. Maya plans to take over Fisk's operations, but he arrives in town and threatens her family. Maya taps into her ancestors' power and uses it to make Fisk relive his childhood trauma. Fisk returns to New York and decides to run for mayor.","maya lopez");
+E("X-Men '97","2024-03-20","s","S",5,null,"TV-PG","10 episodes","Beau DeMayo (creator)","Ray Chase, Jennifer Hale, Cal Dodd, Lenore Zann","X-Men '97","Animated universe",
+"A revival of the 1990s animated series. After Professor X's death, Magneto is named leader of the X-Men and the team struggles to protect a world that fears mutants. Cyclops learns that the Jean he has been living with is a clone, Madelyne Pryor, and the real Jean returns. The mutant nation Genosha is devastated by Sentinels, killing Gambit and many others. Magneto responds by detonating an electromagnetic pulse across the Earth. Bastion tries to wipe out mutants once and for all, and Charles Xavier returns from space. The X-Men are scattered across time in the finale, setting up a second season.","xmen 97 animated");
+E("Deadpool & Wolverine","2024-07-26","m","F",5,56,"R","2h 8m","Shawn Levy","Ryan Reynolds, Hugh Jackman, Emma Corrin, Matthew Macfadyen","Deadpool & Wolverine","2024 & the Void",
+"Wade Wilson has retired as Deadpool and sells cars, until the TVA tells him his universe is dying because its anchor, Wolverine, is dead. To save his friends, Wade steals a TemPad and recruits the worst Wolverine in the multiverse, a bitter drunk who failed his X-Men. They're dropped into the Void, the dumping ground of pruned timelines, ruled by Cassandra Nova, Charles Xavier's twin sister. They meet a crowd of forgotten heroes including Elektra, Blade, X-23 and Gambit. TVA agent Paradox tries to destroy Wade's timeline with a Time Ripper. Wade and Wolverine hold back the machine together, Wolverine takes Wade's place as his universe's anchor, and both survive.","deadpool 3 logan");
+E("Agatha All Along","2024-09-18","s","S",5,57,"TV-PG","9 episodes","Jac Schaeffer","Kathryn Hahn, Joe Locke, Aubrey Plaza, Sasheer Zamata, Patti LuPone","Agatha All Along","2026",
+"Freed from the spell that trapped her in Westview, Agatha Harkness is powerless. A mysterious goth teenager offers to help her walk the Witches' Road, a dangerous magic gauntlet that is said to grant whatever the walker wants. Agatha gathers a coven of witches who face trials based on each of their pasts. The teen is revealed as Billy Maximoff, one of Wanda's sons, reborn in a new body. Rio Vidal, Agatha's ex, is Death herself. Agatha sacrifices herself to protect Billy and becomes a ghost who stays at his side. Billy prepares to search for his brother Tommy.","");
+E("What If...? — Season 3","2024-12-22","s","S",5,null,"TV-14","8 episodes","Bryan Andrews","Jeffrey Wright, Hayley Atwell","What If...? season 3","Multiverse",
+"The final season of animated variant stories pushes further into the strange: the Hulk teams up with giant mech Avengers, Red Guardian and the Winter Soldier go on the run, Agatha Harkness lands in old Hollywood, and the Eternals' Celestial clashes with the Avengers. Across the season, the Watcher's rule-breaking finally catches up with him, and the other Watchers come to judge him. Captain Carter and the heroes he gathered over three seasons join a final cosmic battle that closes out the series.","");
+E("Your Friendly Neighborhood Spider-Man","2025-01-29","s","S",5,null,"TV-PG","10 episodes","Jeff Trammell (creator)","Hudson Thames, Colman Domingo, Eugene Byrd, Grace Song","Your Friendly Neighborhood Spider-Man","Animated universe",
+"An animated reimagining of Peter Parker's first year as Spider-Man, set in an alternate universe. Instead of being mentored by Tony Stark, Peter works for Norman Osborn at Oscorp, which gives him resources, a suit and a cautious father figure. He makes new friends like Nico Minoru and Lonnie Lincoln, battles the gang leader Scorpion and Doctor Octopus' experiments, and finds out that Oscorp is hiding a lot more than it shows. The season builds a fresh take on the classic Spider-Man supporting cast and ends by setting up bigger threats for the next season.","");
+E("Captain America: Brave New World","2025-02-14","m","F",5,58,"PG-13","1h 58m","Julius Onah","Anthony Mackie, Harrison Ford, Danny Ramirez, Tim Blake Nelson","Captain America: Brave New World","2027",
+"Sam Wilson is now Captain America, and newly elected President Thaddeus Ross asks him to rebuild the Avengers. At a White House summit, several people, including Isaiah Bradley, are triggered by a hidden signal to try to assassinate Ross. Sam and the new Falcon, Joaquin Torres, follow the trail to Samuel Sterns, a gamma-mutated genius whom Ross locked away and who has manipulated Ross for years. A diplomatic standoff over the adamantium found on Celestial Island almost starts a war with Japan. Sterns makes Ross transform into the Red Hulk, who rampages near the White House. Sam talks him down. Ross resigns, and Sam begins forming a new team.","cap 4 brave new world");
+E("Daredevil: Born Again — Season 1","2025-03-04","s","S",5,60,"TV-MA","9 episodes","Dario Scardapane (showrunner)","Charlie Cox, Vincent D'Onofrio, Margarita Levieva, Jon Bernthal","Daredevil: Born Again season 1","2026",
+"After his best friend Foggy Nelson is murdered, Matt Murdock gives up being Daredevil and focuses on law. A year later Wilson Fisk is elected mayor of New York and promises he has gone straight. Matt defends clients against corrupt police, faces a serial killer called Muse, and crosses paths with Frank Castle. Fisk forms an anti-vigilante task force, creates martial law, and secretly pushes his wife Vanessa's criminal empire. When Fisk's men attack, Matt puts on the suit again. The season ends with Fisk declaring martial law, and Matt leading a resistance of vigilantes.","daredevil murdock");
+E("Thunderbolts*","2025-05-02","m","F",5,59,"PG-13","2h 7m","Jake Schreier","Florence Pugh, Sebastian Stan, David Harbour, Lewis Pullman, Wyatt Russell","Thunderbolts*","2027",
+"Yelena Belova, depressed after Natasha's death, works black-ops jobs for CIA director Valentina de Fontaine. Valentina sends her to destroy evidence of her illegal O.X.E. projects, but it's a trap: Yelena, John Walker, Ghost and Taskmaster are sent to kill each other. Taskmaster dies, and the survivors and a strange man named Bob escape. Bob is the sole survivor of the Sentry project, given godlike power, along with the Void, a dark personality that can erase people into shadows. Bucky and Red Guardian join the misfits. When the Void swallows New York, Yelena walks into Bob's darkness and helps him face it. The team saves the city, and Valentina calls them the New Avengers.","new avengers bob sentry");
+E("Ironheart","2025-06-24","s","S",5,61,"TV-14","6 episodes","Sam Bailey, Angela Barnes","Dominique Thorne, Anthony Ramos, Alden Ehrenreich","Ironheart (miniseries)","2026",
+"Expelled from MIT after Wakanda Forever, genius Riri Williams goes home to Chicago, where she builds her own armour while dealing with the grief of her stepfather and best friend's deaths. She joins a crew led by Parker Robbins, a charismatic thief who wears a magical hood and calls himself the Hood. Their heists lead Riri into a deal mixing science and the occult. When she realises how dangerous Parker is, she fights him, and in the end she makes a bargain with Mephisto, the devil, to save her friend Natalie.","riri williams");
+/* ---------- PHASE 6 ---------- */
+E("The Fantastic Four: First Steps","2025-07-25","m","F",6,null,"PG-13","1h 55m","Matt Shakman","Pedro Pascal, Vanessa Kirby, Joseph Quinn, Ebon Moss-Bachrach, Julia Garner, Ralph Ineson","The Fantastic Four: First Steps","Earth-828 (retro-futuristic 1960s)",
+"On a retro-futuristic Earth inspired by the 1960s, the Fantastic Four are the planet's beloved heroes four years after cosmic rays gave them their powers: Reed Richards, Sue Storm, Johnny Storm and Ben Grimm. As Reed and Sue prepare for the arrival of their first child, the silver herald Shalla-Bal arrives to announce that Earth will be devoured by Galactus. On his ship, Galactus offers to spare the planet in exchange for the unborn baby, Franklin, whom he senses holds cosmic power. The family refuses, and the world turns on them. They try to move Earth and then use Franklin as bait to teleport Galactus away. Sue dies holding him back, Franklin revives her, and the Silver Surfer pushes Galactus through the portal. Months later, a mysterious figure visits Franklin.","ff fantastic 4 galactus silver surfer");
+E("Eyes of Wakanda","2025-08-01","s","S",6,0,"TV-14","4 episodes","Todd Harris","Animated · ensemble voice cast","Eyes of Wakanda","Ancient history to modern day",
+"An animated anthology about the Hatut Zeraze, Wakanda's secret War Dogs, who travel across centuries retrieving stolen vibranium artifacts and keeping their nation hidden. Each episode is set in a different era, from Bronze Age Greece and the Trojan War to later centuries, showing how Wakanda's warriors shaped history without the world knowing. The final episode connects the past to the modern MCU and the legacy of the Black Panther.","wakanda animated");
+E("Marvel Zombies","2025-09-24","s","S",6,null,"TV-MA","4 episodes","Bryan Andrews","Iman Vellani, Hailee Steinfeld, Florence Pugh, Dominique Thorne","Marvel Zombies (miniseries)","Alternate zombie universe",
+"Set in the zombie apocalypse universe introduced in What If...?, five years after a quantum virus turned the Avengers into flesh-eating monsters. A group of young survivors, including Kamala Khan, Kate Bishop, Yelena Belova and Riri Williams, travel across a ruined world searching for a way to end the outbreak. They are hunted by the zombified heroes, led by a terrifying Scarlet Witch who rules as Queen of the Dead. The series is the MCU's first adult-rated animated show, with heavy violence and big character losses.","");
+E("Wonder Man","2026-01-27","s","S",6,62,"TV-14","8 episodes","Destin Daniel Cretton & Andrew Guest (creators)","Yahya Abdul-Mateen II, Ben Kingsley, X Mayo, Zlatko Burić","Wonder Man (miniseries)","2026 · Hollywood",
+"Simon Williams is a struggling Los Angeles actor who secretly has superpowers, and he hides them because they could cost him his career. When eccentric director Von Kovak announces a remake of the classic superhero film Wonder Man, Simon fights to land the lead role. He crosses paths with Trevor Slattery, the washed-up actor who once played the fake Mandarin, now looking for a comeback. The series mixes superhero action with a sharp, funny look at the film industry, ambition and what it means to play a hero, as Simon struggles to keep his powers secret on set.","simon williams");
+E("Daredevil: Born Again — Season 2","2026-03-24","s","S",6,63,"TV-MA","8 episodes","Dario Scardapane (showrunner)","Charlie Cox, Vincent D'Onofrio, Krysten Ritter, Deborah Ann Woll, Wilson Bethel","Daredevil: Born Again season 2","2026",
+"The story picks up with New York under Mayor Wilson Fisk's grip, with his Anti-Vigilante Task Force hunting masked heroes. Matt Murdock, back as Daredevil, leads an underground fight against Fisk's regime alongside Karen Page. Jessica Jones returns to the screen and joins the battle for Hell's Kitchen. The season follows the escalating war between the vigilantes and City Hall, setting up the fate of both Matt and Fisk.","daredevil s2");
+E("The Punisher: One Last Kill","2026-05-12","s","P",6,64,"TV-MA","~50 min","Reinaldo Marcus Green","Jon Bernthal","The Punisher: One Last Kill","2026",
+"A Marvel Television Special Presentation co-written by Jon Bernthal. Frank Castle has tried to leave the Punisher behind and searches for meaning beyond revenge, until an unexpected force drags him back into the fight. It is a gritty, compact story that serves as a bridge between Daredevil: Born Again and Frank's big-screen arrival in Spider-Man: Brand New Day.","frank castle");
+E("Spider-Man: Brand New Day","2026-07-31","m","F",6,65,"PG-13","—","Destin Daniel Cretton","Tom Holland, Zendaya, Jacob Batalon, Sadie Sink, Jon Bernthal, Mark Ruffalo","Spider-Man: Brand New Day","2026",
+"After the spell in No Way Home erased him from everyone's memory, Peter Parker lives completely alone in New York, giving his entire life to being Spider-Man. MJ and Ned don't know who he is. A new villain begins tormenting him by possessing the people he loves, including MJ, as Peter keeps finding himself close to being unmasked. Sadie Sink plays a mysterious figure at the center of it all, while the Punisher and the Hulk cross paths with Spidey. It's a more grounded, street-level Spider-Man story that also sets up the road to Avengers: Doomsday.","spidey 4 bnd");
+E("VisionQuest","2026-10-14","s","S",6,66,"—","8 episodes","Terry Matalas (showrunner)","Paul Bettany, James Spader, Todd Stashwick, T'Nia Miller, Ruaridh Mollica","VisionQuest","2026",
+"The final chapter of the trilogy that started with WandaVision and Agatha All Along. White Vision, rebuilt by S.W.O.R.D. and restored with Vision's old memories, sets out to find out who he really is. His quest brings him face to face with the legacy of Ultron, with James Spader returning, and with Wanda's son Tommy. The series explores the question of whether an android can have a soul.","vision quest white vision");
+/* ---------- COMING SOON ---------- */
+E("Avengers: Doomsday","2026-12-18","m","F",6,67,"Not yet rated","—","Anthony & Joe Russo","Robert Downey Jr., Chris Hemsworth, Pedro Pascal, Vanessa Kirby, Anthony Mackie, Florence Pugh","Avengers: Doomsday","2026 – multiverse",
+"Robert Downey Jr. returns to the MCU, not as Tony Stark, but as Victor von Doom, Doctor Doom. With the multiverse collapsing, the heroes of Earth are expected to unite with the Fantastic Four of Earth-828, Wakanda and even the X-Men against the greatest threat they have faced. Teasers confirm that Steve Rogers, Thor and the X-Men will return. Story details are being kept secret until release.","avengers 5 doom");
+E("Daredevil: Born Again — Season 3","2027-03-01","s","S",6,68,"TBA","TBA","Dario Scardapane (showrunner)","Charlie Cox, Vincent D'Onofrio","Daredevil: Born Again season 3","TBA",
+"The third season of Daredevil: Born Again continues Matt Murdock's war with Wilson Fisk. Marvel hasn't revealed story details, but it's expected in March 2027.","daredevil s3");
+E("Avengers: Secret Wars","2027-12-17","m","F",6,69,"TBA","TBA","Anthony & Joe Russo","Robert Downey Jr.","Avengers: Secret Wars","Multiverse",
+"The final chapter of the Multiverse Saga. Following Doomsday, heroes from across the multiverse will face a final battle that is expected to reshape the MCU. Doctor Doom returns, and Marvel has kept the story under wraps.","avengers 6 secret wars");
+/* ---------- NETFLIX & ABC MARVEL TV ---------- */
+E("Agent Carter","2015-01-06","n","S",null,2,"TV-PG","2 seasons · 18 episodes","Tara Butters, Michele Fazekas (creators)","Hayley Atwell, James D'Arcy, Enver Gjokaj, Dominic Cooper","Agent Carter season 1","1946 – 1947",
+"After the war, Peggy Carter works at the Strategic Scientific Reserve, where her male colleagues treat her as a secretary. Secretly, she helps Howard Stark clear his name after his dangerous inventions are stolen and sold. With Stark's butler Edwin Jarvis, Peggy goes undercover against Leviathan, a Soviet group connected to the Red Room. In season 2 she moves to Los Angeles to investigate the Isodyne Energy company and its dark matter called Zero Matter, facing the ambitious actress-turned-scientist Whitney Frost.","peggy carter");
+E("Agents of S.H.I.E.L.D.","2013-09-24","n","S",null,11.5,"TV-PG","7 seasons · 136 episodes","Joss Whedon, Jed Whedon, Maurissa Tancharoen (creators)","Clark Gregg, Ming-Na Wen, Chloe Bennet, Iain De Caestecker, Elizabeth Henstridge","Agents of S.H.I.E.L.D. season 1","2013 – 2020",
+"Agent Phil Coulson, mysteriously alive after his death in The Avengers, leads a small S.H.I.E.L.D. team on a plane, including May, Fitz, Simmons, Ward and the hacker Skye. The team survives HYDRA's rise from the inside during Winter Soldier and later discovers Skye is Daisy Johnson, an Inhuman with earthquake powers called Quake. Over seven seasons, the show goes through Inhumans, Ghost Rider, LMD androids, the Framework, a destroyed future in space and time-travel adventures, with Coulson's team fighting to save the world again and again.","shield aos");
+E("Daredevil","2015-04-10","n","S",null,16.1,"TV-MA","3 seasons · 39 episodes","Drew Goddard (creator)","Charlie Cox, Vincent D'Onofrio, Deborah Ann Woll, Elden Henson, Jon Bernthal","Daredevil season 1","2015 – 2018",
+"Matt Murdock, blinded as a child by chemicals that heightened his other senses, is a lawyer by day and a masked vigilante in Hell's Kitchen by night. With his partner Foggy Nelson and Karen Page, he takes on Wilson Fisk, the Kingpin, who is secretly running the city. Season 2 brings the violent Punisher and his ex Elektra and the ninja clan the Hand. In season 3, Fisk gets out of prison and turns a corrupt FBI agent into Bullseye, while a broken Matt has to rebuild himself.","matt murdock netflix");
+E("Jessica Jones","2015-11-20","n","S",null,16.2,"TV-MA","3 seasons · 39 episodes","Melissa Rosenberg (creator)","Krysten Ritter, David Tennant, Rachael Taylor, Mike Colter","Jessica Jones season 1","2015 – 2019",
+"Jessica Jones, a superpowered private investigator haunted by trauma, drinks her way through cases in Hell's Kitchen. Season 1 sees her confront Kilgrave, a man who controls people's minds with his voice and once enslaved her. Later seasons dig into the experimental program that gave Jessica her powers, her mother's return, and her best friend Trish Walker's dark turn as a vigilante.","");
+E("Luke Cage","2016-09-30","n","S",null,17.5,"TV-MA","2 seasons · 26 episodes","Cheo Hodari Coker (creator)","Mike Colter, Simone Missick, Alfre Woodard, Mahershala Ali","Luke Cage season 1","2016 – 2018",
+"Luke Cage, a man with unbreakable skin who was given his powers in a prison experiment, tries to keep his head down in Harlem. When gangster Cottonmouth and corrupt politician Mariah Dillard threaten his neighbourhood, Luke becomes a reluctant hero. Season 2 has him fight Bushmaster, a Jamaican crime lord with a personal grudge, and ends with Luke making a morally complicated choice about who runs Harlem.","");
+E("Iron Fist","2017-03-17","n","S",null,19.2,"TV-MA","2 seasons · 23 episodes","Scott Buck (creator)","Finn Jones, Jessica Henwick, Jessica Stroup, Tom Pelphrey","Iron Fist season 1","2016 – 2018",
+"Danny Rand, thought dead after a plane crash as a child, returns to New York 15 years later trained in the mystical city of K'un-Lun and holding the power of the Iron Fist. He tries to reclaim his family's company, while discovering that the Hand has taken root in it. With martial artist Colleen Wing he fights the Hand. In season 2 his friend Davos steals the Iron Fist power, and Colleen takes it up.","danny rand");
+E("The Defenders","2017-08-18","n","S",null,19.4,"TV-MA","8 episodes","Marco Ramirez (showrunner)","Charlie Cox, Krysten Ritter, Mike Colter, Finn Jones, Sigourney Weaver","The Defenders (miniseries)","2017",
+"Daredevil, Jessica Jones, Luke Cage and Iron Fist cross paths while investigating the Hand, an ancient organisation led by Alexandra, who plans to destroy New York to unearth a substance that gives eternal life. Elektra, resurrected as the Hand's weapon, becomes their biggest threat. The four very different heroes reluctantly team up. Matt seems to die as a building collapses, but survives.","");
+E("The Punisher","2017-11-17","n","S",null,19.6,"TV-MA","2 seasons · 26 episodes","Steve Lightfoot (creator)","Jon Bernthal, Ebon Moss-Bachrach, Ben Barnes, Amber Rose Revah","The Punisher season 1","2017 – 2019",
+"After killing everyone he believes is responsible for his family's death, Frank Castle is pulled out of hiding by Micro, a hacker who faked his own death. They uncover a conspiracy involving Frank's old military unit and his former friend Billy Russo, who led the operation. Season 2 sees Frank protect a teenage girl from a religious killer while facing a scarred Russo, now known as Jigsaw.","frank castle netflix");
+/* ---------- FOX: X-MEN & FANTASTIC FOUR ---------- */
+E("X-Men","2000-07-14","f","F",null,null,"PG-13","1h 44m","Bryan Singer","Hugh Jackman, Patrick Stewart, Ian McKellen, Halle Berry, Anna Paquin","X-Men (film)","Near future",
+"Teenage runaway Rogue, whose touch drains people's life force, falls in with the gruff, healing, adamantium-clawed Logan. Both are brought to Professor Charles Xavier's school for mutants. Xavier's old friend Magneto believes humans will never accept mutants and plans to use a machine on Liberty Island to turn world leaders into mutants. He needs Rogue to power it. Wolverine, Cyclops, Jean Grey and Storm stop the plan and save Rogue, and Magneto is locked in a plastic prison.","xmen 1 wolverine");
+E("X2","2003-05-02","f","F",null,null,"PG-13","2h 14m","Bryan Singer","Hugh Jackman, Patrick Stewart, Ian McKellen, Famke Janssen, Brian Cox","X2 (film)","Near future",
+"A brainwashed Nightcrawler attacks the White House, giving military scientist William Stryker the excuse to raid Xavier's school. Stryker, who experimented on Logan, plans to use a fake Cerebro to kill every mutant on Earth. The X-Men team up with Magneto and Mystique to stop him, but Magneto rewires Cerebro to target humans instead. Logan faces his past at Alkali Lake. As a dam bursts, Jean Grey sacrifices herself to save the team, and a fiery shape appears in the lake.","xmen 2 x-men united");
+E("X-Men: The Last Stand","2006-05-26","f","F",null,null,"PG-13","1h 44m","Brett Ratner","Hugh Jackman, Halle Berry, Ian McKellen, Famke Janssen, Kelsey Grammer","X-Men: The Last Stand","Near future",
+"A pharmaceutical company announces a 'cure' that can permanently remove mutant powers, splitting the mutant community. Jean Grey returns as the uncontrollable Phoenix, kills Cyclops and Professor Xavier, and sides with Magneto, who builds an army to destroy the source of the cure on Alcatraz Island. The X-Men, led by Storm and Wolverine, defend the island. Logan is forced to kill Jean to stop the Phoenix. Magneto is hit by the cure, but his powers show signs of returning.","xmen 3");
+E("X-Men Origins: Wolverine","2009-05-01","f","F",null,null,"PG-13","1h 47m","Gavin Hood","Hugh Jackman, Liev Schreiber, Danny Huston, Ryan Reynolds","X-Men Origins: Wolverine","1845 – 1979",
+"Logan and his brother Victor fight through every American war, until they join William Stryker's team of mutant soldiers. Logan leaves in disgust, but when his girlfriend Kayla appears to be murdered by Victor, he agrees to have his skeleton bonded with adamantium. Stryker betrays him, and Logan escapes as Wolverine. He hunts Stryker's island facility, frees captive mutants, and battles Weapon XI, a version of Wade Wilson with a sewn-shut mouth. A bullet of adamantium erases his memory.","wolverine origins");
+E("X-Men: First Class","2011-06-03","f","F",null,null,"PG-13","2h 12m","Matthew Vaughn","James McAvoy, Michael Fassbender, Jennifer Lawrence, Kevin Bacon","X-Men: First Class","1962",
+"In 1962, telepath Charles Xavier and the vengeful Erik Lehnsherr meet while hunting Sebastian Shaw, a former Nazi scientist who leads the Hellfire Club. Shaw wants to start nuclear war between the US and Soviet Union so mutants can inherit the Earth. Charles and Erik recruit young mutants including Mystique, Beast and Havok, forming the first X-Men. During the Cuban Missile Crisis, Erik kills Shaw, and a deflected bullet leaves Charles paralysed. Erik takes the name Magneto and leaves with Mystique.","xmen first class");
+E("The Wolverine","2013-07-26","f","F",null,null,"PG-13","2h 6m","James Mangold","Hugh Jackman, Tao Okamoto, Rila Fukushima, Hiroyuki Sanada","The Wolverine (film)","After The Last Stand",
+"Haunted by Jean Grey's death, Logan lives in the wilderness. He is brought to Tokyo by the dying industrialist Yashida, whom he saved during the Nagasaki bombing. Yashida offers to take Logan's healing power. After Yashida's 'death', Logan protects his granddaughter Mariko from the yakuza while his healing factor is suppressed. He finds out Yashida is alive inside a giant adamantium samurai suit and plans to steal Logan's powers. Logan's adamantium claws are cut off, and his bone claws remain.","wolverine 2");
+E("X-Men: Days of Future Past","2014-05-23","f","F",null,null,"PG-13","2h 12m","Bryan Singer","Hugh Jackman, James McAvoy, Michael Fassbender, Jennifer Lawrence, Patrick Stewart","X-Men: Days of Future Past","1973 & 2023",
+"In a dark future, giant Sentinels have nearly wiped out mutants. Kitty Pryde sends Wolverine's mind back to 1973 to stop Mystique from assassinating the scientist Bolivar Trask, the event that sets the Sentinel program in motion. Logan has to reunite the broken young Charles and the imprisoned Erik, with help from the speedster Quicksilver. Magneto lifts a whole stadium to attack the White House, but Mystique chooses to spare Trask. The future is rewritten, and Logan wakes up at a school full of living X-Men.","xmen dofp");
+E("Deadpool","2016-02-12","f","F",null,null,"R","1h 48m","Tim Miller","Ryan Reynolds, Morena Baccarin, Ed Skrein, T.J. Miller","Deadpool (film)","Present day",
+"Former special-forces mercenary Wade Wilson falls in love with Vanessa, then learns he has terminal cancer. He signs up for a mysterious program that promises a cure; a sadistic mutant named Ajax tortures him until his mutant healing kicks in, leaving him nearly unkillable and badly scarred. Wade becomes Deadpool, a foul-mouthed, fourth-wall-breaking antihero, and hunts Ajax to fix his face. Colossus and Negasonic Teenage Warhead help when Ajax kidnaps Vanessa. Deadpool rescues her.","deadpool 1");
+E("X-Men: Apocalypse","2016-05-27","f","F",null,null,"PG-13","2h 24m","Bryan Singer","James McAvoy, Michael Fassbender, Jennifer Lawrence, Oscar Isaac, Sophie Turner","X-Men: Apocalypse","1983",
+"In 1983, the ancient first mutant En Sabah Nur, also known as Apocalypse, awakens in Egypt. He recruits Storm, Psylocke, Angel and a grieving Magneto, whose new family was killed, as his Four Horsemen. Apocalypse plans to destroy humanity and rebuild the world. He kidnaps Charles to take over his body. Young Jean Grey, Cyclops and Nightcrawler join Mystique and Beast to stop him. Jean unleashes the Phoenix power and destroys Apocalypse.","xmen apocalypse");
+E("Logan","2017-03-03","f","F",null,null,"R","2h 17m","James Mangold","Hugh Jackman, Patrick Stewart, Dafne Keen, Boyd Holbrook","Logan (film)","2029",
+"In 2029, mutants are nearly extinct. A weakened Logan, whose healing is failing, drives a limo near the Mexican border and cares for a dying Charles Xavier, whose seizures are deadly. A nurse asks them to protect Laura, a young girl who turns out to be a lab-made mutant cloned from Logan's DNA. Hunted by the Reavers and a younger clone of Logan called X-24, the three flee north toward a refuge for mutant children. Charles is killed. Logan dies saving Laura and the children, who place an X on his grave.","wolverine 3");
+E("Deadpool 2","2018-05-18","f","F",null,null,"R","1h 59m","David Leitch","Ryan Reynolds, Josh Brolin, Zazie Beetz, Julian Dennison","Deadpool 2","Present day",
+"After Vanessa is murdered, Deadpool tries to die, and then becomes an X-Men trainee. He tries to protect Russell, a mutant teen who was abused at an orphanage, from Cable, a cybernetic soldier from the future whose family Russell will one day kill. Wade forms the X-Force, a team that is mostly killed in a single jump. Wade and Cable join to stop Russell from killing the orphanage's headmaster. Wade sacrifices himself, then Cable's time travel saves him. He then uses time travel to fix all sorts of mistakes.","deadpool 2");
+E("Dark Phoenix","2019-06-07","f","F",null,null,"PG-13","1h 54m","Simon Kinberg","Sophie Turner, James McAvoy, Michael Fassbender, Jessica Chastain","Dark Phoenix (film)","1992",
+"In 1992, during a space rescue, Jean Grey absorbs a cosmic energy that amplifies her powers and breaks down the mental walls Charles put in her mind. Learning that Charles hid her past from her, Jean loses control and accidentally kills Mystique. A race of shapeshifting aliens called the D'Bari, led by Vuk, want the Phoenix power for themselves. The X-Men and Magneto battle the aliens on a military train. Jean takes control, destroys Vuk, and flies into space as the Phoenix.","xmen dark phoenix");
+E("The New Mutants","2020-08-28","f","F",null,null,"PG-13","1h 34m","Josh Boone","Maisie Williams, Anya Taylor-Joy, Charlie Heaton, Blu Hunt","The New Mutants (film)","Present day",
+"Dani Moonstar wakes up in an isolated hospital after her reservation is destroyed. She joins four other teenage mutants held there by Dr. Reyes, who claims she is helping them control their powers. The patients start facing their worst fears, which come to life. Dani's power, which makes fears real, has manifested as the Demon Bear that destroyed her home. The group learns Reyes works for the Essex Corporation and is training them as weapons, and the teens unite to escape.","");
+E("Fantastic Four","2005-07-08","f","F",null,null,"PG-13","1h 46m","Tim Story","Ioan Gruffudd, Jessica Alba, Chris Evans, Michael Chiklis, Julian McMahon","Fantastic Four (2005 film)","Present day",
+"Scientist Reed Richards takes his ex Sue Storm, her brother Johnny and his best friend Ben Grimm to the space station of billionaire Victor Von Doom to study a cosmic storm. The storm hits early and changes their DNA. Reed can stretch, Sue can turn invisible, Johnny can burst into flames, and Ben turns into a rocky creature, the Thing. As the media dubs them the Fantastic Four, Victor's body becomes metal and he grows jealous and bitter. The team defeats Doom.","ff 2005");
+E("Fantastic Four: Rise of the Silver Surfer","2007-06-15","f","F",null,null,"PG","1h 32m","Tim Story","Ioan Gruffudd, Jessica Alba, Chris Evans, Michael Chiklis, Doug Jones","Fantastic Four: Rise of the Silver Surfer","Present day",
+"As Reed and Sue prepare for their wedding, a mysterious silver alien on a surfboard appears around the globe, leaving craters behind. He is the Silver Surfer, herald of Galactus, a planet-eating entity heading for Earth. The military forces the team to work with Victor Von Doom, who steals the Surfer's board and its power. Sue convinces the Surfer to turn against his master. The Surfer sacrifices himself to destroy Galactus, and Reed and Sue get married.","ff 2 silver surfer");
+E("Fantastic Four","2015-08-07","f","F",null,null,"PG-13","1h 40m","Josh Trank","Miles Teller, Kate Mara, Michael B. Jordan, Jamie Bell, Toby Kebbell","Fantastic Four (2015 film)","Present day",
+"Teen inventor Reed Richards is recruited to the Baxter Foundation to build a teleporter to another dimension. After a drunken trip to Planet Zero with Johnny Storm, Ben Grimm and Victor von Doom, they are changed by the strange energy there, and Sue is affected when they return. A year later the government uses them as weapons. Victor, left behind on Planet Zero, returns with destructive powers and plans to destroy Earth. The four work together to stop him.","ff 2015 fant4stic");
+E("Daredevil","2003-02-14","f","F",null,null,"PG-13","1h 43m","Mark Steven Johnson","Ben Affleck, Jennifer Garner, Colin Farrell, Michael Clarke Duncan","Daredevil (film)","Present day",
+"Blinded as a boy by toxic waste, Matt Murdock develops heightened senses. He becomes a lawyer and the masked vigilante Daredevil. He falls for the martial artist Elektra Natchios, whose father is killed by the assassin Bullseye on the orders of crime lord Wilson Fisk, the Kingpin. Elektra blames Daredevil and attacks him, then is killed by Bullseye. Matt defeats Bullseye and Kingpin.","daredevil 2003 affleck");
+E("Elektra","2005-01-14","f","F",null,null,"PG-13","1h 37m","Rob Bowman","Jennifer Garner, Goran Višnjić, Terence Stamp","Elektra (2005 film)","Present day",
+"Brought back to life after her death in Daredevil, Elektra Natchios works as an assassin. Her latest target is a father and his 13-year-old daughter Abby. She chooses to protect them instead, putting her in the path of the Hand, a ninja clan that wants Abby, a martial-arts prodigy they call 'the Treasure'. Elektra fights the Hand's assassins and its leader's son Kirigi, and accepts her role as Abby's protector.","");
+/* ---------- SONY SPIDER-MAN UNIVERSE ---------- */
+E("Spider-Man","2002-05-03","y","F",null,null,"PG-13","2h 1m","Sam Raimi","Tobey Maguire, Kirsten Dunst, Willem Dafoe, James Franco","Spider-Man (2002 film)","Present day",
+"Shy high schooler Peter Parker is bitten by a genetically engineered spider and gains strength, agility and web-shooting powers. After he lets a robber escape, the robber kills his Uncle Ben, and Peter learns that great power comes with great responsibility. He becomes Spider-Man. His best friend Harry's father, Norman Osborn, tests a performance-enhancing serum on himself and becomes the unstable Green Goblin. The Goblin kidnaps Mary Jane. Spider-Man defeats him. Norman dies, and Peter turns MJ away to protect her.","tobey spidey 1 raimi");
+E("Spider-Man 2","2004-06-30","y","F",null,null,"PG-13","2h 7m","Sam Raimi","Tobey Maguire, Kirsten Dunst, Alfred Molina, James Franco","Spider-Man 2","Present day",
+"Peter Parker's double life is wrecking him: he loses jobs, his grades slip and MJ is getting engaged to someone else. His powers start to fail. Scientist Otto Octavius' fusion experiment goes wrong, fusing him with four mechanical arms that drive him toward villainy as Doctor Octopus. Peter gives up being Spider-Man, but returns when Ock attacks. He stops a runaway train, and the passengers see his face and protect him. MJ leaves her wedding to be with Peter.","tobey spidey 2 doc ock");
+E("Spider-Man 3","2007-05-04","y","F",null,null,"PG-13","2h 19m","Sam Raimi","Tobey Maguire, Kirsten Dunst, Topher Grace, Thomas Haden Church, James Franco","Spider-Man 3","Present day",
+"Peter Parker plans to propose to MJ, but an alien symbiote bonds to him and gives him a black suit that brings out his darker side. Harry Osborn becomes the New Goblin to avenge his father, and escaped convict Flint Marko, who is revealed as Uncle Ben's real killer, becomes the Sandman. Peter rejects the symbiote, and it bonds with rival photographer Eddie Brock to create Venom. Harry dies helping Peter defeat Venom and Sandman.","tobey spidey 3 venom");
+E("The Amazing Spider-Man","2012-07-03","y","F",null,null,"PG-13","2h 16m","Marc Webb","Andrew Garfield, Emma Stone, Rhys Ifans, Sally Field","The Amazing Spider-Man (film)","Present day",
+"Peter Parker searches for the truth about his parents, who left him as a child, and meets his father's former partner Dr. Curt Connors at Oscorp. A spider bite gives him powers. After his Uncle Ben is shot, Peter hunts criminals as Spider-Man and falls in love with Gwen Stacy, the police captain's daughter. Connors injects himself with a lizard-DNA serum and becomes the Lizard, planning to change all of New York. Spider-Man stops him, but Captain Stacy dies.","andrew garfield tasm 1");
+E("The Amazing Spider-Man 2","2014-05-02","y","F",null,null,"PG-13","2h 22m","Marc Webb","Andrew Garfield, Emma Stone, Jamie Foxx, Dane DeHaan","The Amazing Spider-Man 2","Present day",
+"Peter struggles to keep his promise to Gwen's father to stay away from her. Oscorp engineer Max Dillon, who idolises Spider-Man, falls into a tank of electric eels and becomes the energy creature Electro. Peter's friend Harry Osborn, dying of the same disease as his father, believes Spider-Man's blood can save him. Harry becomes the Green Goblin and teams up with Electro. Peter defeats them both, but Gwen dies in a fall at a clock tower.","andrew garfield tasm 2");
+E("Venom","2018-10-05","y","F",null,null,"PG-13","1h 52m","Ruben Fleischer","Tom Hardy, Michelle Williams, Riz Ahmed","Venom (2018 film)","Present day",
+"Investigative reporter Eddie Brock loses his job and girlfriend after confronting Carlton Drake, whose Life Foundation is experimenting with alien symbiotes. While investigating, Eddie bonds with a symbiote called Venom, which gives him great power and a hungry voice in his head. Drake bonds with the more powerful Riot, who plans to bring more symbiotes to Earth. Eddie and Venom work together to destroy Riot's rocket.","tom hardy");
+E("Spider-Man: Into the Spider-Verse","2018-12-14","y","F",null,null,"PG","1h 57m","Persichetti, Ramsey & Rothman","Shameik Moore, Jake Johnson, Hailee Steinfeld, Mahershala Ali, Liev Schreiber","Spider-Man: Into the Spider-Verse","Animated multiverse",
+"Brooklyn teen Miles Morales is bitten by a radioactive spider and gains powers just as his universe's Spider-Man is killed by Kingpin, whose particle collider is ripping holes in reality. Spider-people from other dimensions are pulled into Miles' world, including a tired older Peter B. Parker, Spider-Gwen, Spider-Man Noir, Peni Parker and Spider-Ham. Miles learns his uncle Aaron is the Prowler. Miles finds his own way of being Spider-Man and destroys the collider.","miles morales spiderverse 1");
+E("Venom: Let There Be Carnage","2021-10-01","y","F",null,null,"PG-13","1h 37m","Andy Serkis","Tom Hardy, Woody Harrelson, Michelle Williams, Naomie Harris","Venom: Let There Be Carnage","Present day",
+"Eddie Brock interviews serial killer Cletus Kasady before his execution, and Cletus bites him, swallowing a piece of the symbiote. It becomes Carnage, a red, chaotic symbiote. Cletus breaks free and rescues his love Frances, who has sonic screams. Eddie and Venom, who have had a falling out, reunite to save Anne and stop Carnage at a cathedral. At the end, Eddie and Venom are pulled into another universe and see Peter Parker on TV.","venom 2");
+E("Morbius","2022-04-01","y","F",null,null,"PG-13","1h 44m","Daniel Espinosa","Jared Leto, Matt Smith, Adria Arjona","Morbius (film)","Present day",
+"Dr. Michael Morbius, a brilliant scientist with a rare blood disease, experiments with vampire bat DNA to cure himself. It works, but gives him vampire-like strength and a thirst for blood. His childhood friend Milo, who has the same disease, steals the serum and becomes a vicious killer. Michael has to stop Milo. In the post-credits scenes, the Vulture appears from the MCU.","");
+E("Spider-Man: Across the Spider-Verse","2023-06-02","y","F",null,null,"PG","2h 20m","Dos Santos, Powers & Thompson","Shameik Moore, Hailee Steinfeld, Oscar Isaac, Jason Schwartzman","Spider-Man: Across the Spider-Verse","Animated multiverse",
+"A year after the first film, Miles follows Gwen Stacy into the multiverse and finds the Spider-Society, led by Miguel O'Hara, Spider-Man 2099. Miguel says every Spider-Man must live through 'canon events', including a police captain's death. Miles learns his father, a police captain, is about to die. He rejects the canon and fights the entire Spider-Society to return home. He ends up in a universe where he became the Prowler. The Spot grows more powerful.","miles morales spiderverse 2");
+E("Madame Web","2024-02-14","y","F",null,null,"PG-13","1h 56m","S.J. Clarkson","Dakota Johnson, Sydney Sweeney, Isabela Merced, Celeste O'Connor","Madame Web (film)","2003",
+"In 2003, New York paramedic Cassandra Webb has visions of the future after a near-death experience. She sees three teenage girls being killed by Ezekiel Sims, a man with spider powers who has visions of the girls killing him. Cassie protects the girls, who are destined to become Spider-Women, and learns about her mother's research in the Amazon. She defeats Ezekiel but loses her sight.","");
+E("Venom: The Last Dance","2024-10-25","y","F",null,null,"PG-13","1h 49m","Kelly Marcel","Tom Hardy, Chiwetel Ejiofor, Juno Temple","Venom: The Last Dance","Present day",
+"After being sent back to his own universe, Eddie Brock and Venom are on the run from the military and from aliens sent by Knull, the god who created the symbiotes. Knull wants a key, the codex, that only exists while Eddie and Venom are bonded. They travel to Area 51, where captive symbiotes bond with soldiers. Venom sacrifices himself to destroy the alien and the codex.","venom 3");
+E("Kraven the Hunter","2024-12-13","y","F",null,null,"R","2h 7m","J.C. Chandor","Aaron Taylor-Johnson, Ariana DeBose, Fred Hechinger, Russell Crowe","Kraven the Hunter (film)","Present day",
+"Sergei Kravinoff is the son of a cruel Russian crime lord. After a lion attack gives him animal-like abilities, he becomes Kraven, a hunter who goes after criminals. When his brother Dmitri is kidnapped by the villain Rhino, Kraven sets out to rescue him, while facing his father's legacy.","");
+E("Spider-Man: Beyond the Spider-Verse","2027-06-25","y","F",null,null,"TBA","TBA","Bob Persichetti & Justin K. Thompson","Shameik Moore, Hailee Steinfeld, Oscar Isaac","Spider-Man: Beyond the Spider-Verse","Animated multiverse",
+"The conclusion of Miles Morales' Spider-Verse trilogy. It picks up after Across the Spider-Verse, with Miles trapped in a universe where he became the Prowler, and Gwen and her new team setting out to rescue him. Story details are under wraps.","miles morales spiderverse 3");
+/* ---------- BEFORE THE MCU ---------- */
+E("Blade","1998-08-21","c","F",null,null,"R","2h","Stephen Norrington","Wesley Snipes, Stephen Dorff, Kris Kristofferson","Blade (1998 film)","Present day",
+"Blade is half-human and half-vampire, born as his mother was attacked. He has vampire strength but not their weaknesses, and he hunts vampires with his mentor Whistler. Young vampire Deacon Frost wants to awaken the blood god La Magra and turn all humans into vampires. Blade has to stop the ritual and defeats Frost. It is the film that proved Marvel heroes could work on the big screen.","blade 1");
+E("Blade II","2002-03-22","c","F",null,null,"R","1h 57m","Guillermo del Toro","Wesley Snipes, Kris Kristofferson, Ron Perlman, Leonor Varela","Blade II","Present day",
+"A new mutation called the Reapers is attacking both vampires and humans. The vampire council asks Blade for a truce and puts him in charge of the Bloodpack, a team of elite vampires trained to kill him. Blade learns that the vampire overlord Damaskinos created the Reapers. Blade kills the Reapers and Damaskinos.","blade 2");
+E("Blade: Trinity","2004-12-08","c","F",null,null,"R","1h 53m","David S. Goyer","Wesley Snipes, Jessica Biel, Ryan Reynolds, Parker Posey","Blade: Trinity","Present day",
+"The vampires frame Blade for murder and awaken Dracula, the original vampire. Blade teams up with the Nightstalkers, a group of vampire hunters led by Abigail Whistler and Hannibal King. They develop a weapon that could wipe out all vampires. Blade kills Dracula.","blade 3");
+E("Hulk","2003-06-20","c","F",null,null,"PG-13","2h 18m","Ang Lee","Eric Bana, Jennifer Connelly, Sam Elliott, Nick Nolte","Hulk (film)","Present day",
+"Scientist Bruce Banner survives a gamma accident in his lab, which awakens a monstrous green creature tied to experiments his father did on him as a child. When angered, Bruce turns into the Hulk. Betty Ross' father, General Ross, hunts him. Bruce's father David gains absorbing powers. Bruce defeats him in a battle in the sky.","hulk 2003");
+E("The Punisher","2004-04-16","c","F",null,null,"R","2h 4m","Jonathan Hensleigh","Thomas Jane, John Travolta, Rebecca Romijn","The Punisher (2004 film)","Present day",
+"After his entire family is killed on the orders of Florida businessman Howard Saint, FBI agent Frank Castle survives and becomes the Punisher. He plans an elaborate revenge, turning Saint against his own wife and partner before killing him.","punisher 2004");
+E("Ghost Rider","2007-02-16","c","F",null,null,"PG-13","1h 50m","Mark Steven Johnson","Nicolas Cage, Eva Mendes, Wes Bentley, Peter Fonda","Ghost Rider (2007 film)","Present day",
+"Stunt motorcyclist Johnny Blaze sells his soul to the demon Mephistopheles to save his father. Years later, Mephistopheles turns him into the Ghost Rider, a flaming skull bounty hunter. He is sent to stop Blackheart, Mephistopheles' son, from getting a contract worth a thousand souls. Johnny defeats Blackheart.","");
+E("Ghost Rider: Spirit of Vengeance","2012-02-17","c","F",null,null,"PG-13","1h 36m","Neveldine & Taylor","Nicolas Cage, Ciarán Hinds, Idris Elba","Ghost Rider: Spirit of Vengeance","Present day",
+"Hiding in Eastern Europe, Johnny Blaze is recruited to protect a boy named Danny from the devil, who wants to take over Danny's body. In exchange, Johnny is promised freedom from his curse. Johnny protects Danny and defeats the devil.","ghost rider 2");
+
+</script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/&/g,' and ').replace(/\*/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+
+const TODAY=new Date();TODAY.setHours(0,0,0,0);
+const OVERVIEW=new Set(["Wonder Man","Daredevil: Born Again — Season 2","The Punisher: One Last Kill","Spider-Man: Brand New Day","VisionQuest","Eyes of Wakanda","Marvel Zombies"]);
+const DISP={"Daredevil: Born Again — Season 3":"March 2027","Spider-Man: Beyond the Spider-Verse":"June 2027"};
+const CATN={m:"MCU Movies",s:"MCU Series & Specials",n:"Netflix & ABC Marvel TV",f:"Fox · X-Men & Fantastic Four",y:"Sony's Spider-Man Universe",c:"Before the MCU"};
+const CATS={m:"Film",s:"Series",n:"Series",f:"Film",y:"Film",c:"Film"};
+const PHSUB={1:"2008 – 2012",2:"2013 – 2015",3:"2016 – 2019",4:"2021 – 2022",5:"2023 – 2025",6:"2025 – 2027"};
+const ERAS=[[-1,.5,"Ancient history"],[.5,3.5,"1940s – 1990s"],[3.5,11.9,"2008 – 2013"],[11.9,22.9,"2014 – 2015"],[22.9,31.9,"2016 – 2023"],[31.9,49.9,"2023 – 2025"],[49.9,1e9,"2025 onward"]];
+const FILM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>';
+const POP=["Avengers: Endgame","Spider-Man: No Way Home","Deadpool & Wolverine","Avengers: Doomsday","Loki — Season 1","Iron Man","Guardians of the Galaxy","Black Panther","Logan","Spider-Man: Into the Spider-Verse","WandaVision","Thunderbolts*"];
+const QUICK=["Spider-Man","Avengers","X-Men","Thor","Daredevil","Tom Holland","Phase 4","Venom","2019"];
+
+DATA.forEach(x=>{x.date=new Date(x.d+'T00:00:00');x.up=x.date>TODAY;x.yr=x.d.slice(0,4);x.ov=OVERVIEW.has(x.t);
+ x.n=norm(x.t);x.nc=x.n.replace(/ /g,'');x.hay=norm(x.t+' '+x.al+(x.p?' phase '+x.p:'')+' '+CATN[x.c]+(x.k==='F'?' movie film':' series show'));x.ppl=norm(x.cast+' '+x.dir);x.words=x.hay.split(' ')});
+const byDate=(a,b)=>a.date-b.date;
+const BYT=Object.fromEntries(DATA.map(x=>[x.t,x]));
+const TL=DATA.filter(x=>x.tl!=null&&'msn'.includes(x.c)).sort((a,b)=>a.tl-b.tl);
+const RANK={};TL.forEach((x,i)=>RANK[x.id]=i+1);
+
+let view=store.get('mv_view')||'phases', kind=store.get('mv_kind')||'all';
+const kindOK=x=>kind==='all'||(kind==='F'?x.k==='F':x.k!=='F');
+const LISTS={};
+
+/* ---------- posters ---------- */
+if(store.get('mv_ver')!==3){['mv_posters_v2','mv_tmdb_v1','mv_tv_v1','mv_it_v1','mv_skip_v1','mv_land_v1'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});store.set('mv_ver',3)}
+const PC=store.get('mv_posters_v2')||{};      // wiki title -> url | ''
+const TC=store.get('mv_tmdb_v1')||{};         // id -> url | ''
+let tmdbKey=store.get('mv_tmdb_key')||'';
+const VC=store.get('mv_tv_v1')||{};          // series title -> TVmaze portrait url | ''
+const SKIP=store.get('mv_skip_v1')||{};       // urls that turned out landscape or broken
+const IC=store.get('mv_it_v1')||{};          // film title -> iTunes HQ poster url | ''
+const cands=x=>(x.k==='F'?[IC[x.t],TC[x.t],PC[x.w]]:[VC[x.t],TC[x.t],PC[x.w]]).filter(Boolean);
+const purl=x=>cands(x).find(u=>!SKIP[u])||'';
+function poster(x,eager){
+ const u=purl(x);
+ return `<div class="fb" aria-hidden="true">${FILM}</div>`+
+ (u?`<img src="${esc(u)}" alt="${esc(x.t)} poster" ${eager?'':'loading="lazy"'} data-id="${x.id}">`:`<img alt="${esc(x.t)} poster" data-id="${x.id}">`);
+}
+function skip(u){if(!u||SKIP[u])return;SKIP[u]=1;store.set('mv_skip_v1',SKIP);clearTimeout(lt);lt=setTimeout(()=>{applyPosters();loadTmdb()},300)}
+let lt;
+document.addEventListener('load',e=>{const im=e.target;if(im.tagName!=='IMG'||im.dataset.id==null)return;
+ if(im.naturalWidth>im.naturalHeight*.8){im.classList.remove('ok');skip(im.getAttribute('src'));im.removeAttribute('src')}
+ else im.classList.add('ok')},true);
+document.addEventListener('error',e=>{const im=e.target;if(im.tagName==='IMG'&&im.dataset.id!=null){skip(im.getAttribute('src'));im.removeAttribute('src')}},true);
+function applyPosters(){
+ $$('img[data-id]').forEach(im=>{const u=purl(DATA[im.dataset.id]),cur=im.getAttribute('src');if(u&&cur!==u){im.classList.remove('ok');im.src=u}else if(!u&&cur){im.classList.remove('ok');im.removeAttribute('src')}});
+ const bg=u=>u?`url("${u}")`:'';
+ $$('[data-hb]').forEach(el=>{const v=bg(purl(DATA[el.dataset.hb]));if(el.style.backgroundImage!==v)el.style.backgroundImage=v});
+ const db=$('#dbg');if(db.dataset.id)db.style.backgroundImage=bg(purl(DATA[db.dataset.id]));
+ 
+}
+async function loadWiki(){
+ const need=[...new Set(DATA.map(x=>x.w))].filter(w=>!(w in PC));
+ for(let i=0;i<need.length;i+=40){
+  const b=need.slice(i,i+40);
+  const u='https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&prop=pageimages&piprop=thumbnail&pithumbsize=1200&pilicense=any&redirects=1&titles='+encodeURIComponent(b.join('|'));
+  try{
+   const j=await(await fetch(u)).json(),q=j.query||{},nm={},rd={},pg={};
+   (q.normalized||[]).forEach(o=>nm[o.from]=o.to);(q.redirects||[]).forEach(o=>rd[o.from]=o.to);(q.pages||[]).forEach(p=>pg[p.title]=p);
+   b.forEach(w=>{let t=nm[w]||w;t=rd[t]||t;const p=pg[t];PC[w]=p&&p.thumbnail?p.thumbnail.source:''});
+   store.set('mv_posters_v2',PC);applyPosters();
+  }catch(e){console.warn('Wikipedia poster fetch failed',e)}
+ }
+ loadTmdb();
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let jn=0;
+function jsonp(url){return new Promise((res,rej)=>{const cb='__mv'+(jn++)+Date.now(),sc=document.createElement('script');
+ const done=()=>{try{delete window[cb]}catch(e){}sc.remove();clearTimeout(to)},to=setTimeout(()=>{done();rej(new Error('timeout'))},9000);
+ window[cb]=d=>{done();res(d)};sc.onerror=()=>{done();rej(new Error('blocked'))};sc.src=url+'&callback='+cb;document.head.appendChild(sc)})}
+async function loadItunes(){
+ const order=[...HERO,...DATA.filter(x=>!HERO.includes(x)).sort((a,b)=>b.date-a.date)].filter(x=>x.k==='F'&&!x.up&&!(x.t in IC));
+ for(const x of order){
+  const term=x.t.replace(/\*/g,'');
+  try{
+   const r=await jsonp('https://itunes.apple.com/search?media=movie&entity=movie&country=us&limit=15&term='+encodeURIComponent(term));
+   const tn=norm(term);
+   const ok=(r.results||[]).filter(o=>o.artworkUrl100&&Math.abs(+(o.releaseDate||'0').slice(0,4)-+x.yr)<=1)
+     .map(o=>({o,d:dice(norm(o.trackName||''),tn)})).filter(o=>o.d>.55||norm(o.o.trackName||'').includes(tn)).sort((a,b)=>b.d-a.d);
+   IC[x.t]=ok[0]?ok[0].o.artworkUrl100.replace(/\/\d+x\d+bb\.(jpg|png|webp)$/,'/1000x1500bb.jpg'):'';
+   store.set('mv_it_v1',IC);applyPosters();
+   await sleep(3200);
+  }catch(e){await sleep(15000)}
+ }
+}
+async function loadTv(){
+ const shows={};
+ for(const x of DATA){
+  if(x.k==='F'||(x.t in VC))continue;
+  const base=x.t.replace(/ — Season \d+$/,''),sn=+((x.t.match(/Season (\d+)$/)||[])[1]||0);
+  const y0=+((sn?DATA.find(o=>o.t===base+' — Season 1'):null)||x).yr;
+  try{
+   let sh=shows[base];
+   if(sh===undefined){
+    const r=await(await fetch('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(base))).json();
+    const c=(r||[]).map(o=>o.show).filter(o=>o&&o.premiered);
+    sh=c.find(o=>+o.premiered.slice(0,4)===y0)||c.find(o=>Math.abs(+o.premiered.slice(0,4)-y0)<=1)||null;
+    shows[base]=sh;await sleep(260);
+   }
+   let u=sh&&sh.image?sh.image.original:'';
+   if(sh&&sn){const ss=await(await fetch(`https://api.tvmaze.com/shows/${sh.id}/seasons`)).json();await sleep(260);const se=(ss||[]).find(o=>o.number===sn);if(se&&se.image)u=se.image.original}
+   VC[x.t]=u;store.set('mv_tv_v1',VC);applyPosters();
+  }catch(e){await sleep(1500)}
+ }
+}
+async function loadTmdb(){
+ if(!tmdbKey)return;
+ for(const x of DATA){
+  if(purl(x)||(x.t in TC))continue;
+  const type=x.k==='F'?'movie':'tv',base=x.t.replace(/ — Season \d+/,'');
+  try{
+   const r=await(await fetch(`https://api.themoviedb.org/3/search/${type}?api_key=${encodeURIComponent(tmdbKey)}&query=${encodeURIComponent(base)}`)).json();
+   const hit=(r.results||[]).find(o=>(o.release_date||o.first_air_date||'').startsWith(x.yr))||(r.results||[])[0];
+   TC[x.t]=hit&&hit.poster_path?'https://image.tmdb.org/t/p/w500'+hit.poster_path:'';
+  }catch(e){break}
+ }
+ store.set('mv_tmdb_v1',TC);applyPosters();
+}
+
+/* ---------- cards & rails ---------- */
+const fmt=x=>DISP[x.t]||x.date.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+const sd=x=>DISP[x.t]||x.date.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+function card(x,num){
+ return `<button class="card" data-id="${x.id}" aria-label="${esc(x.t)}, ${x.yr}"><div class="pw">${poster(x)}</div>`+
+ `<div class="ct">${num?`<span class="n">${num}</span>`:''}${esc(x.t)}</div>`+
+ (x.up?`<div class="cy soon">${esc(sd(x))}</div>`:`<div class="cy">${x.yr} · ${esc(CATS[x.c])}</div>`)+`</button>`;
+}
+const AR=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="${d<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}"/></svg>`;
+function rail(title,sub,items,num){
+ if(!items.length)return'';
+ const k='r'+Object.keys(LISTS).length;LISTS[k]={title,items,num};
+ return `<section class="rail" data-list="${k}"><div class="rhead"><h2>${esc(title)}</h2>${sub?`<small>${esc(sub)}</small>`:''}</div>
+ <button class="nav l" data-sc="-1" aria-label="Scroll left">${AR(-1)}</button><div class="track">${items.map(x=>card(x,num?RANK[x.id]:0)).join('')}</div><button class="nav r" data-sc="1" aria-label="Scroll right">${AR(1)}</button></section>`;
+}
+function render(){
+ for(const k in LISTS)if(k[0]==='r')delete LISTS[k];
+ const F=DATA.filter(kindOK);let h='';
+ const up=F.filter(x=>x.up).sort(byDate);
+ h+=rail('Coming soon','',up);
+ if(view==='phases'){
+  for(let p=1;p<=6;p++)h+=rail('Phase '+p,PHSUB[p],F.filter(x=>x.p===p).sort(byDate));
+  h+=rail('Marvel Television','Netflix & ABC',F.filter(x=>x.c==='n').sort(byDate));
+ }else if(view==='timeline'){
+  const T=TL.filter(kindOK);
+  for(const [a,b,t] of ERAS)h+=rail(t,'',T.filter(x=>x.tl>a&&x.tl<=b),true);
+  h+=rail('Alternate universes','',F.filter(x=>x.tl==null&&'ms'.includes(x.c)).sort(byDate));
+ }else{
+  for(const c of 'msnfyc')h+=rail(CATN[c],'',F.filter(x=>x.c===c).sort(byDate));
+ }
+ $('#main').innerHTML=h||'<div class="empty">Nothing matches this filter.</div>';
+  $$('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
+ $$('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kind));
+ applyPosters();
+}
+
+/* ---------- hero ---------- */
+const HERO=["Avengers: Doomsday","Spider-Man: Brand New Day","VisionQuest","The Fantastic Four: First Steps","Avengers: Endgame","Deadpool & Wolverine"].map(t=>BYT[t]).filter(Boolean);
+let hi=0,ht;
+const tr=x=>'https://www.youtube.com/results?search_query='+encodeURIComponent(x.t.replace(' — ',' ')+' '+x.yr+' official trailer');
+const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>';
+const INFO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></svg>';
+const okR=r=>!/^(TBA|—|Not yet rated)$/.test(r),okL=l=>!/^(TBA|—)$/.test(l);
+function metaLine(x){return [x.yr,okR(x.r)?x.r:'',okL(x.len)?x.len:''].filter(Boolean).map(v=>`<span>${esc(v)}</span>`).join('')}
+function eyebrow(x){if(x.up)return (x.k==='F'?'In cinemas ':'Streaming ')+fmt(x);return CATN[x.c]+(x.p?' · Phase '+x.p:'')}
+function hero(){
+ $('#hero').innerHTML=HERO.map((x,i)=>`<div class="slide${i?'':' on'}"><div class="bgi" data-hb="${x.id}"></div>
+ <div class="hin"><div class="htxt"><p class="eyebrow">${esc(eyebrow(x))}</p><h1>${esc(x.t)}</h1>
+ <div class="meta">${metaLine(x)}</div>
+ <p class="hsum">${esc(x.s)}</p><div class="btns"><a class="btn p" href="${tr(x)}" target="_blank" rel="noopener">${PLAY}Trailer</a><button class="btn s" data-id="${x.id}">${INFO}Details</button></div></div>
+ <div class="hpost" data-id="${x.id}"><div class="pw">${poster(x,1)}</div></div></div></div>`).join('')+
+ `<div class="dots">${HERO.map((x,i)=>`<button class="${i?'':'on'}" data-h="${i}" aria-label="Show ${esc(x.t)}"></button>`).join('')}</div>`;
+ clearInterval(ht);ht=setInterval(()=>go(hi+1),7000);
+}
+function go(i){hi=(i+HERO.length)%HERO.length;$$('.slide').forEach((s,j)=>s.classList.toggle('on',j===hi));$$('[data-h]').forEach((d,j)=>d.classList.toggle('on',j===hi))}
+
+/* ---------- layers ---------- */
+const stack=[];
+function open(el){if(!stack.includes(el)){stack.push(el);el.classList.add('open')}document.body.style.overflow='hidden'}
+function close(el){el.classList.remove('open');const i=stack.indexOf(el);if(i>-1)stack.splice(i,1);if(!stack.length)document.body.style.overflow=''}
+function closeTop(){const el=stack[stack.length-1];if(!el)return;if(el.id==='detail'&&location.hash.startsWith('#title-'))history.back();else close(el)}
+
+/* ---------- detail ---------- */
+let ctx=null;
+function detail(id){
+ const x=DATA[id];if(!x)return;
+ const list=(ctx&&ctx.items.includes(x))?ctx:{title:'Timeline',items:x.tl!=null&&'msn'.includes(x.c)?TL:DATA.filter(o=>o.c===x.c).sort(byDate)};
+ const i=list.items.indexOf(x),pv=list.items[i-1],nx=list.items[i+1];
+ const series=x.k!=='F',rk=RANK[x.id];
+ const sameish=DATA.filter(o=>o!==x&&(x.p?o.p===x.p:o.c===x.c)).sort((a,b)=>Math.abs(a.date-x.date)-Math.abs(b.date-x.date)).slice(0,14).sort(byDate);
+ LISTS.more={title:x.p?'Phase '+x.p:CATN[x.c],items:sameish};
+ const db=$('#dbg');db.dataset.id=x.id;db.style.backgroundImage=purl(x)?`url("${purl(x)}")`:'';
+ const days=x.up?Math.ceil((x.date-TODAY)/864e5):0;
+ $('#dwrap').innerHTML=`<div class="dtop"><div class="dpost"><div class="pw">${poster(x,1)}</div></div>
+ <div class="dinfo"><p class="eyebrow">${esc(CATN[x.c])}${x.p?' · Phase '+x.p:''}</p><h1>${esc(x.t)}</h1>
+ <div class="meta">${metaLine(x)}</div>
+ ${x.up?`<p class="when">${x.k==='F'?'In cinemas':'Streaming'} ${esc(fmt(x))}${days>0&&!DISP[x.t]?` · ${days} day${days>1?'s':''} to go`:''}</p>`:''}
+ <div class="btns"><a class="btn p" href="${tr(x)}" target="_blank" rel="noopener">${PLAY}Trailer</a><a class="btn s" href="https://en.wikipedia.org/wiki/${encodeURIComponent(x.w.replace(/ /g,'_'))}" target="_blank" rel="noopener">${INFO}More info</a></div>
+ <div class="story"><h2>${x.up?'Premise':x.ov?'Overview':'Story'}<small>${x.up||x.ov?'Spoiler-free':'Contains spoilers'}</small></h2><p>${esc(x.s)}</p></div>
+ </div></div>
+ <dl class="facts">
+  <div><dt>${x.up?'Release date':series?'Premiered':'Released'}</dt><dd>${esc(fmt(x))}</dd></div>
+  <div><dt>Rating</dt><dd>${esc(okR(x.r)?x.r:'Not yet rated')}</dd></div>
+  <div><dt>${series?'Length':'Runtime'}</dt><dd>${esc(okL(x.len)?x.len:'To be announced')}</dd></div>
+  <div><dt>${series?'Directed / created by':'Directed by'}</dt><dd>${esc(x.dir)}</dd></div>
+  <div class="wide"><dt>Cast</dt><dd>${esc(x.cast)}</dd></div>
+  <div><dt>Set in</dt><dd>${esc(x.set)}</dd></div>
+  <div><dt>Story order</dt><dd>${rk?`${rk} of ${TL.length}`:'Outside the main timeline'}</dd></div>
+  <div><dt>Phase</dt><dd>${x.p?'Phase '+x.p:'None'}</dd></div>
+  <div><dt>Category</dt><dd>${esc(CATN[x.c])}</dd></div>
+ </dl>
+ <div class="pn">${pv?`<button data-id="${pv.id}" data-keep><small>Previous · ${esc(list.title)}</small><b>${esc(pv.t)}</b></button>`:''}${nx?`<button class="nx" data-id="${nx.id}" data-keep><small>Next · ${esc(list.title)}</small><b>${esc(nx.t)}</b></button>`:''}</div>
+ <div class="more"><section class="rail" data-list="more"><div class="rhead"><h2>More from ${esc(LISTS.more.title)}</h2></div><div class="track">${sameish.map(o=>card(o)).join('')}</div></section></div>`;
+ ctx=list;
+ const L=$('#detail');open(L);L.scrollTop=0;document.title=x.t+' · MCU Vault';
+}
+function route(){
+ const m=location.hash.match(/^#title-(\d+)$/);
+ if(m)detail(+m[1]);else{close($('#detail'));document.title='MCU Vault · Marvel Catalogue'}
+}
+function show(id){const h='#title-'+id;if(location.hash===h)detail(id);else if(location.hash.startsWith('#title-'))history.replaceState(null,'',h),detail(id);else location.hash=h}
+
+/* ---------- search ---------- */
+function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function bg(s){s=' '+s+' ';const m=new Map();for(let i=0;i<s.length-1;i++){const k=s.slice(i,i+2);m.set(k,(m.get(k)||0)+1)}return m}
+function dice(a,b){const A=bg(a),B=bg(b);let I=0,t=0;A.forEach((v,k)=>{t+=v;if(B.has(k))I+=Math.min(v,B.get(k))});B.forEach(v=>t+=v);return 2*I/(t||1)}
+function score(x,q,qt){
+ let s=0;const t=x.n;
+ const qc=q.replace(/ /g,''),hc=x.hay.replace(/ /g,'');
+ if(t===q||x.nc===qc)s+=200;else if(t.startsWith(q)||x.nc.startsWith(qc))s+=120;else if(t.includes(q)||x.nc.includes(qc))s+=90;else if(x.hay.includes(q)||(qc.length>3&&hc.includes(qc)))s+=70;
+ if(q.length>2&&x.ppl.includes(q))s+=80;
+ if(/^\d{4}$/.test(q)&&x.yr===q)s+=110;
+ let hit=0;for(const w of qt){if(w.length<2)continue;let best=0;
+  for(const v of x.words){if(v.startsWith(w)){best=1;break}if(w.length>2&&Math.abs(v.length-w.length)<=3){const r=1-lev(w,v)/Math.max(w.length,v.length);if(r>best)best=r}}
+  if(best>=.6)s+=best*24;if(best>=.72)hit++;}
+ if(hit&&hit===qt.filter(w=>w.length>=2).length)s+=30;
+ for(const w of qt)if(w.length>3&&x.ppl.split(' ').some(v=>v.startsWith(w)||(Math.abs(v.length-w.length)<=2&&lev(w,v)<=1)))s+=14;
+ return s+Math.max(dice(q,t),dice(qc,x.nc))*45;
+}
+let SL=[];
+function doSearch(raw){
+ const q=norm(raw);$('#sbox2').classList.toggle('has',!!raw);
+ let list,hint,rel=[];
+ if(!q){list=POP.map(t=>BYT[t]).filter(Boolean);hint='Popular';}
+ else{
+  const qt=q.split(' '),sc=DATA.map(x=>({x,s:score(x,q,qt)})).sort((a,b)=>b.s-a.s||a.x.date-b.x.date),top=sc[0].s;
+  const strong=sc.filter(o=>o.s>=60&&o.s>=top*.4).slice(0,30);
+  const close=sc.filter(o=>!strong.includes(o)).slice(0,Math.max(6,15-strong.length)).map(o=>o.x);
+  if(strong.length){list=strong.map(o=>o.x);hint=`Top results<small>${list.length} title${list.length>1?'s':''}</small>`}
+  else{list=[];hint=`No results for “${esc(raw.trim())}”<small>Did you mean <button data-q="${esc(close[0].t)}">${esc(close[0].t)}</button>?</small>`}
+  rel=close;
+ }
+ SL=list;LISTS.search={title:'Search',items:list.concat(rel)};
+ $('#shint').innerHTML=hint;
+ $('#sres').innerHTML=list.map(x=>card(x)).join('')+(rel.length?`<h3 class="rel">${list.length?'You might also like':'Similar titles'}</h3>`+rel.map(x=>card(x)).join(''):'');$('#sres').dataset.list='search';
+ applyPosters();
+}
+function openSearch(v){const q=$('#q2');q.value=v??q.value;open($('#search'));doSearch(q.value);setTimeout(()=>q.focus(),30)}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,[data-id],a');if(!t)return;
+ if(t.matches('[data-close]')){const L=t.closest('.layer');if(L.id==='detail'&&location.hash.startsWith('#title-'))history.back();else close(L);return}
+ if(t.dataset.v){view=t.dataset.v;store.set('mv_view',view);render();$('#main').scrollIntoView({block:'start'});return}
+ if(t.dataset.k){kind=t.dataset.k;store.set('mv_kind',kind);render();return}
+ if(t.dataset.h!=null){go(+t.dataset.h);clearInterval(ht);return}
+ if(t.dataset.sc){const tk=t.parentElement.querySelector('.track');tk.scrollBy({left:+t.dataset.sc*tk.clientWidth*.85,behavior:'smooth'});return}
+ if(t.dataset.all){const L=LISTS[t.dataset.all];LISTS.grid=L;$('#gtitle').textContent=L.title;$('#gres').dataset.list='grid';$('#gres').innerHTML=L.items.map(x=>card(x,L.num?RANK[x.id]:0)).join('');open($('#grid'));$('#grid').scrollTop=0;applyPosters();return}
+ if(t.dataset.q!=null){$('#q2').value=t.dataset.q;doSearch(t.dataset.q);return}
+ if(t.dataset.id!=null&&!t.matches('a')){
+  if(!t.hasAttribute('data-keep')){const host=t.closest('[data-list]');ctx=host?LISTS[host.dataset.list]:null;if(ctx&&ctx.num)ctx={title:'Timeline',items:TL};if(host&&host.dataset.list==='more')ctx=null}
+  show(+t.dataset.id);
+ }
+});
+$('#q1').addEventListener('focus',()=>{openSearch($('#q1').value);$('#q1').blur()});
+$('#q2').addEventListener('input',e=>doSearch(e.target.value));
+$('#q2').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
+$('#qx').addEventListener('click',()=>{$('#q2').value='';doSearch('');$('#q2').focus()});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')closeTop();
+ else if(e.key==='/'&&!stack.length&&document.activeElement.tagName!=='INPUT'){e.preventDefault();openSearch('')}
+ else if(stack[stack.length-1]===$('#detail')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){const b=$$('.pn button')[e.key==='ArrowLeft'?0:$$('.pn button').length-1];if(b&&(e.key==='ArrowLeft'?b.textContent.startsWith('Previous'):b.textContent.startsWith('Next')))b.click()}
+});
+window.addEventListener('hashchange',route);
+$('#hero').addEventListener('mouseenter',()=>clearInterval(ht));
+$('#hero').addEventListener('mouseleave',()=>{clearInterval(ht);ht=setInterval(()=>go(hi+1),7000)});
+let tx=0;$('#hero').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+$('#hero').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50){go(hi+(d<0?1:-1));clearInterval(ht)}});
+
+const top=$('#top');const onS=()=>top.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+hero();render();route();loadWiki();loadTv();loadItunes();
+/* ---------- installable app ---------- */
+const isApp=matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let dp=null;
+const inst=$('#inst');
+const snoozed=()=>{const t=store.get('mv_inst_x');return t&&Date.now()-t<3*864e5};
+function showInst(){if(isApp||snoozed())return;setTimeout(()=>inst.classList.add('on'),1800)}
+function hideInst(){inst.classList.remove('on')}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('#fi').hidden=false;showInst()});
+async function doInstall(){if(!dp)return;hideInst();dp.prompt();try{await dp.userChoice}catch(e){}dp=null;$('#fi').hidden=true}
+$('#instgo').addEventListener('click',doInstall);
+$('#fi').addEventListener('click',()=>{if(dp)doInstall()});
+$('#instx').addEventListener('click',()=>{hideInst();store.set('mv_inst_x',Date.now())});
+addEventListener('appinstalled',()=>{hideInst();$('#fi').hidden=true});
+if(isIOS&&!isApp&&self===top){$('#instsub').textContent='Tap the Share button, then “Add to Home Screen”.';$('#instgo').hidden=true;showInst()}
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+}
+
+</script>
+</body>
+</html>
